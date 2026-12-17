@@ -1,0 +1,23 @@
+{
+  "projects": [
+    {
+      "id": "xsize",
+      "title": "XSize (Excise Liquor Management)",
+      "type": "SaaS CRM",
+      "image": "images/xsize-banner.jpg",
+      "summary": "XSize is an Excise Liquor Management CRM developed for liquor shops, hotels, and clubs to manage purchase, sales, and inventory operations. The system automates stock tracking and generates monthly excise reports required for government compliance.",
+      "complexity": "The project involved complex business logic including ML-to-bottle, bottle-to-case, and pack-wise conversions, brand-wise inventory tracking, and real-time stock calculations. It handled multiple product types, variable bottle sizes, breakage handling, and strict excise rules. Accurate reporting, role-based access, and error-free calculations made the system technically and logically challenging.",
+      "tech_stack": ["PHP", "JavaScript", "AJAX", "SQL Server", "Bootstrap"],
+      "features": [
+        "Brand-wise Inventory Management",
+        "ML to Bottle Conversion",
+        "Bottle to Case Conversion",
+        "Excise Compliance Reports",
+        "Breakage & Damage Tracking",
+        "Real-time Stock Calculation",
+        "Role-based Access Control"
+      ],
+      "gallery": ["images/xsize1.jpg", "images/xsize2.jpg", "images/xsize3.jpg"]
+    }
+  ]
+}

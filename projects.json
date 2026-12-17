@@ -1,0 +1,188 @@
+{
+  "projects": [
+    {
+      "id": "xsize",
+      "title": "XSize (Excise Liquor Management System)",
+      "type": "SaaS Project",
+      "banner": "./images/xsizeDark.png",
+      "live_demo": "#",
+      "github": "#",
+
+      "summary": "Excise Liquor Management CRM for liquor shops, hotels and clubs to manage stock, purchase and sales with automated government excise reporting.",
+
+      "description": "XSize is a SaaS based liquor inventory and compliance management system designed for liquor retailers, hotels and clubs. The system manages stock movements including purchase entries, sales, transfers, and breakage handling while maintaining accurate pack-wise conversions. Complex calculations such as ML-to-bottle and bottle-to-case ensure precise inventory tracking. The system automatically generates excise reports required by government authorities, reducing manual effort and improving compliance accuracy.",
+
+      "architecture": [
+        {
+          "layer": "Frontend",
+          "technology": "HTML, Bootstrap, JavaScript"
+        },
+        {
+          "layer": "Backend",
+          "technology": "Laravel REST API"
+        },
+        {
+          "layer": "Business Logic",
+          "technology": "Inventory Calculation Engine"
+        },
+        {
+          "layer": "Database",
+          "technology": "MySQL"
+        }
+      ],
+
+      "development_process": [
+        {
+          "step": "Requirement Analysis",
+          "desc": "Collected excise rules, liquor shop workflow and government reporting requirements."
+        },
+        {
+          "step": "System Planning",
+          "desc": "Designed database schema, product structure and inventory calculation logic."
+        },
+        {
+          "step": "Development",
+          "desc": "Implemented Laravel modules for purchase, sales, stock management and reports."
+        },
+        {
+          "step": "Testing",
+          "desc": "Validated ML conversion logic and verified excise report accuracy."
+        },
+        {
+          "step": "Deployment",
+          "desc": "Deployed on secure cloud hosting with automated backups."
+        }
+      ],
+
+      "workflow": [
+        "Purchase entry recorded in system",
+        "Stock updated with ML to bottle conversion",
+        "Sales transactions reduce inventory automatically",
+        "Breakage or adjustments updated in stock ledger",
+        "Monthly excise reports generated automatically"
+      ],
+      "tech_stack": [
+        {
+          "technology": "HTML, Bootstrap, JavaScript",
+          "layer": "Frontend UI"
+        },
+        {
+          "technology": "Laravel",
+          "layer": "Backend"
+        },
+        {
+          "technology": "MySQL",
+          "layer": "Database"
+        },
+        {
+          "technology": "GitHub, CI/CD Pipeline, Plesk Obsidian",
+          "layer": "Hosting & Deployment"
+        }
+      ],
+      "features": [
+        "ML to Bottle conversion engine",
+        "Bottle to Case stock calculations",
+        "Brand-wise inventory tracking",
+        "Excise compliance report generation",
+        "Role-based user management"
+      ],
+
+      "gallery": [
+        "./images/xsize4.png",
+        "./images/xsize2.png",
+        "./images/xsize3.png"
+      ]
+    },
+    {
+      "id": "mystic-villa",
+      "title": "Mystic Villa (Hotel Management System)",
+      "type": "Hospitality Management Platform",
+      "banner": "./images/mysticVillas.png",
+      "live_demo": "https://mysticvillas.in/",
+      "github": "#",
+
+      "summary": "Hotel management platform for handling room bookings, guest management, billing and operational reports for resorts and boutique hotels.",
+
+      "description": "Mystic Villa is a hotel management system developed to streamline hotel operations including room reservations, guest check-in and check-out, billing, and service management. The system centralizes hotel data and allows administrators to monitor bookings, manage rooms, and generate financial reports. It simplifies front desk operations while providing real-time visibility of room availability and guest information.",
+
+      "architecture": [
+        {
+          "layer": "Frontend",
+          "technology": "HTML, Bootstrap, JavaScript"
+        },
+        {
+          "layer": "Backend",
+          "technology": "Laravel REST API"
+        },
+        {
+          "layer": "Business Logic",
+          "technology": "Room Booking & Reservation Engine"
+        },
+        {
+          "layer": "Database",
+          "technology": "MySQL"
+        }
+      ],
+
+      "development_process": [
+        {
+          "step": "Requirement Analysis",
+          "desc": "Collected hotel workflow including booking, guest management and billing operations."
+        },
+        {
+          "step": "System Design",
+          "desc": "Designed room inventory structure, reservation flow and booking lifecycle."
+        },
+        {
+          "step": "Development",
+          "desc": "Implemented booking modules, guest records, room availability and billing system."
+        },
+        {
+          "step": "Testing",
+          "desc": "Tested booking conflicts, room availability logic and billing calculations."
+        },
+        {
+          "step": "Deployment",
+          "desc": "Deployed system on VPS server with secure access and daily backups."
+        }
+      ],
+
+      "workflow": [
+        "Guest searches available rooms",
+        "Reservation created in system",
+        "Guest check-in updates room status",
+        "Billing generated based on stay duration",
+        "Guest checkout updates room availability"
+      ],
+
+      "tech_stack": [
+        {
+          "technology": "HTML, Bootstrap, JavaScript",
+          "layer": "Frontend UI"
+        },
+        {
+          "technology": "Laravel",
+          "layer": "Backend"
+        },
+        {
+          "technology": "MySQL",
+          "layer": "Database"
+        },
+        {
+          "technology": "GitHub, CI/CD Pipeline, VPS Server, Plesk Obsidian",
+          "layer": "Hosting & Deployment"
+        }
+      ],
+
+      "features": [
+        "Room availability tracking",
+        "Online reservation management",
+        "Guest check-in and checkout system",
+        "Billing and invoice generation",
+        "Admin dashboard for hotel operations"
+      ],
+
+      "gallery": ["images/mv (1).png", "images/mv (4).png", "images/mv (3).png"]
+    }
+  ]
+}
