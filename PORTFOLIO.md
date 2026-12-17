@@ -101,6 +101,7 @@ npm run dev          # Start server on port 3000
 - **Problem**: Maintaining two separate native Android apps (Customer and Partner) created duplicated feature work and fragmented role-based workflows across retailers, vendors, and internal operations teams.
 - **What It Does**: Unified React Native (Expo) marketplace and Laravel 12 web admin dashboard supporting OTP login, multi-document KYC onboarding, B2B MOQ/MOV cart validation, Razorpay/PhonePe/COD payments, vendor payout wallets, Delhivery shipment & E-Waybill tracking, Google Maps location picking, and Firebase push notifications.
 - **My Contribution**: Consolidated dual Android apps into React Native (Expo) + Laravel 12 REST API; implemented OTP/KYC/role workflows, payments + payout wallets, Delhivery logistics, Google Maps, and Firebase push notifications.
+- **Live Demo**: https://zibling.com
 - **Assets**: Banner + 10 screenshots attached in `public/assets/aistudio/`.
 
 ### 2. MSM Daily Seva — Attendance & Temple Management App (`msm-daily-seva`)
@@ -136,6 +137,6 @@ npm run dev          # Start server on port 3000
 
 ## 4. Pending Developer Notes (Not Shown in Production UI)
 
-- **Live Demo / GitHub Links**: Add URLs in `projects.json` when public repos or demos are ready (`zibling`, `msm-daily-seva`, `b2b-distributor`, `xsize`, `pet-tracker`, and `mystic-villa` GitHub link).
+- **Live Demo / GitHub Links**: Add URLs in `projects.json` when public repos or demos are ready (`msm-daily-seva`, `b2b-distributor`, `xsize`, `pet-tracker`, and GitHub links for `zibling` and `mystic-villa`).
 - **Screenshots**: Add screenshots to `images/` and list them in `projects.json` for `msm-daily-seva` and `pet-tracker` (currently using the neutral placeholder image).
 - **Legacy Draft**: `js/project.json` is unused and can be safely removed during cleanup.

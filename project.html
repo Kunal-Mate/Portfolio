@@ -14,6 +14,7 @@
 </head>
 
 <body class="text-white antialiased">
+  <div id="scrollProgress" aria-hidden="true"></div>
   <a href="#project-main"
     class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-purple-600 focus:text-white focus:text-sm">
     Skip to project details
@@ -374,29 +375,55 @@
           }
 
           if (!prefersReducedMotion && "IntersectionObserver" in window) {
+            const scrollProgress = document.getElementById("scrollProgress");
+            let ticking = false;
+            window.addEventListener(
+              "scroll",
+              () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(() => {
+                  const y = window.scrollY;
+                  document.documentElement.style.setProperty("--scroll-y", `${y}px`);
+                  if (scrollProgress) {
+                    const max = document.documentElement.scrollHeight - window.innerHeight;
+                    const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+                    scrollProgress.style.transform = `scaleX(${progress})`;
+                  }
+                  ticking = false;
+                });
+              },
+              { passive: true }
+            );
+
             document.documentElement.classList.add("reveal-ready");
+            const revealTargets = Array.from(document.querySelectorAll(".glass, .interactive-card, .footer-section"));
+            revealTargets.forEach((el) => el.classList.add("reveal-up"));
+
             const observer = new IntersectionObserver(
               (entries) => {
                 let batch = 0;
                 entries.forEach((entry) => {
-                  if (!entry.isIntersecting) return;
                   const el = entry.target;
-                  const delay = Math.min(batch * 50, 200);
-                  batch += 1;
-                  el.style.transitionDelay = `${delay}ms`;
-                  el.classList.add("is-visible");
-                  observer.unobserve(el);
-                  setTimeout(() => {
-                    el.classList.remove("reveal-up", "is-visible");
-                    el.style.transitionDelay = "";
-                  }, delay + 650);
+                  if (entry.isIntersecting) {
+                    const delay = Math.min(batch * 55, 220);
+                    batch += 1;
+                    el.style.transitionDelay = `${delay}ms`;
+                    el.classList.add("is-visible");
+                  } else {
+                    el.dataset.revealFrom = entry.boundingClientRect.top > 0 ? "bottom" : "top";
+                    el.style.transitionDelay = "0ms";
+                    el.classList.remove("is-visible");
+                  }
                 });
               },
-              { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+              { threshold: 0.01, rootMargin: "0px 0px -16px 0px" }
             );
-            document.querySelectorAll(".glass, .interactive-card").forEach((el) => {
-              el.classList.add("reveal-up");
-              observer.observe(el);
+
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                revealTargets.forEach((el) => observer.observe(el));
+              });
             });
           }
         })

@@ -1,6 +1,45 @@
 document.addEventListener("DOMContentLoaded", () => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Smooth eased scrolling (cancels immediately on user wheel/touch)
+  let activeScrollAnim = null;
+  function cancelActiveScroll() {
+    if (activeScrollAnim !== null) {
+      cancelAnimationFrame(activeScrollAnim);
+      activeScrollAnim = null;
+    }
+  }
+  window.addEventListener("wheel", cancelActiveScroll, { passive: true });
+  window.addEventListener("touchstart", cancelActiveScroll, { passive: true });
+
+  function smoothScrollTo(targetY, duration = 680) {
+    const destination = Math.max(0, targetY);
+    if (prefersReducedMotion) {
+      window.scrollTo(0, destination);
+      return;
+    }
+    cancelActiveScroll();
+    const startY = window.scrollY;
+    const distance = destination - startY;
+    if (Math.abs(distance) < 2) return;
+    let startTime = null;
+
+    function step(timestamp) {
+      if (startTime === null) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const t = Math.min(1, elapsed / duration);
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      window.scrollTo(0, startY + distance * eased);
+      if (t < 1) {
+        activeScrollAnim = requestAnimationFrame(step);
+      } else {
+        activeScrollAnim = null;
+      }
+    }
+
+    activeScrollAnim = requestAnimationFrame(step);
+  }
+
   // Smooth anchor scrolling with fixed navbar offset
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (e) => {
@@ -10,14 +49,80 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!targetEl) return;
       e.preventDefault();
       const top = targetEl.getBoundingClientRect().top + window.scrollY - 96;
-      window.scrollTo({
-        top: Math.max(0, top),
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-      });
+      smoothScrollTo(top);
     });
   });
 
-  // Scroll fade-in for sections and cards
+  // Back to top button, scroll progress bar, parallax starfield & active nav highlight
+  const scrollProgressEl = document.getElementById("scrollProgress");
+  const backToTopBtn = document.getElementById("backToTop");
+  const navLinks = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
+  const navSections = Array.from(
+    new Set(
+      navLinks
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean)
+    )
+  );
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", () => smoothScrollTo(0));
+  }
+
+  function updateOnScroll() {
+    const y = window.scrollY;
+    if (!prefersReducedMotion) {
+      document.documentElement.style.setProperty("--scroll-y", `${y}px`);
+    }
+
+    if (scrollProgressEl) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      scrollProgressEl.style.transform = `scaleX(${progress})`;
+    }
+
+    if (backToTopBtn) {
+      const showTop = y > 360;
+      backToTopBtn.classList.toggle("opacity-0", !showTop);
+      backToTopBtn.classList.toggle("pointer-events-none", !showTop);
+      backToTopBtn.classList.toggle("translate-y-3", !showTop);
+    }
+
+    if (navSections.length > 0) {
+      let currentId = navSections[0].id;
+      const offset = 150;
+      navSections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= offset) {
+          currentId = sec.id;
+        }
+      });
+      if (window.innerHeight + y >= document.documentElement.scrollHeight - 24) {
+        currentId = navSections[navSections.length - 1].id;
+      }
+      navLinks.forEach((link) => {
+        const matches = link.getAttribute("href") === `#${currentId}`;
+        link.classList.toggle("nav-link-active", matches);
+      });
+    }
+  }
+
+  let scrollTicking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        updateOnScroll();
+        scrollTicking = false;
+      });
+    },
+    { passive: true }
+  );
+  updateOnScroll();
+
+  // Scroll fade-in & slide-up for sections and cards
   let revealObserver = null;
   function observeRevealElements(elements) {
     if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
@@ -28,34 +133,40 @@ document.addEventListener("DOMContentLoaded", () => {
         (entries) => {
           let visibleBatch = 0;
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
             const el = entry.target;
-            const delay = Math.min(visibleBatch * 55, 220);
-            visibleBatch += 1;
-            el.style.transitionDelay = `${delay}ms`;
-            el.classList.add("is-visible");
-            revealObserver.unobserve(el);
-            setTimeout(() => {
-              el.classList.remove("reveal-up", "is-visible");
-              el.style.transitionDelay = "";
-            }, delay + 650);
+            if (el.dataset.revealDisabled === "true") return;
+            if (entry.isIntersecting) {
+              const delay = Math.min(visibleBatch * 65, 260);
+              visibleBatch += 1;
+              el.style.transitionDelay = `${delay}ms`;
+              el.classList.add("is-visible");
+            } else {
+              el.dataset.revealFrom = entry.boundingClientRect.top > 0 ? "bottom" : "top";
+              el.style.transitionDelay = "0ms";
+              el.classList.remove("is-visible");
+            }
           });
         },
-        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+        { threshold: 0.01, rootMargin: "0px 0px -16px 0px" }
       );
     }
 
-    elements.forEach((el) => {
-      if (!el || el.dataset.revealBound === "true") return;
+    const targets = Array.from(elements).filter((el) => el && el.dataset.revealBound !== "true");
+    targets.forEach((el) => {
       el.dataset.revealBound = "true";
       el.classList.add("reveal-up");
-      revealObserver.observe(el);
+    });
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        targets.forEach((el) => revealObserver.observe(el));
+      });
     });
   }
 
   observeRevealElements(
     document.querySelectorAll(
-      ".glass, #profile, #experience article, #skills .interactive-card, #services .interactive-card"
+      ".glass, #profile, #experience article, #skills .skills-masonry-item, #services .interactive-card, #why-hire-me .interactive-card, .footer-section"
     )
   );
 
@@ -357,8 +468,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const tags = JSON.parse(card.dataset.tags || "[]");
       const matches = filterName === "All" || tags.includes(filterName);
       if (filterName !== "All") {
+        card.dataset.revealDisabled = "true";
         card.classList.remove("reveal-up", "is-visible");
         card.style.transitionDelay = "";
+      } else {
+        delete card.dataset.revealDisabled;
       }
       if (matches) {
         card.classList.remove("is-filtered-out");

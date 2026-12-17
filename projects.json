@@ -6,7 +6,7 @@
       "type": "B2B / B2C Marketplace",
       "banner": "/public/assets/aistudio/1797491443824_2_6ec7ea41.jpg",
       "is_placeholder_banner": false,
-      "live_demo": "",
+      "live_demo": "https://zibling.com",
       "github": "",
       "tags": ["PHP / Laravel", "React / React Native", "MySQL / SQL Server"],
       "summary": "Built and modernized a multi-vendor B2B/B2C marketplace ecosystem, transitioning from dual native Android apps (Customer & Partner) to a unified React Native (Expo) app backed by a Laravel 12 API and web admin dashboard.",

@@ -18,6 +18,7 @@
 </head>
 
 <body class="text-white antialiased">
+  <div id="scrollProgress" aria-hidden="true"></div>
   <a href="#main-content"
     class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-purple-600 focus:text-white focus:text-sm">
     Skip to main content
@@ -651,28 +652,28 @@
         <div class="underline-bar mb-5 relative z-10"></div>
 
         <div class="grid grid-cols-1 gap-3 text-xs relative z-10">
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
             <p class="text-purple-300 font-semibold">High-Throughput Laravel &amp; MySQL</p>
             <p class="text-gray-300 mt-1.5 leading-relaxed">
               Built APIs handling 10K+ daily requests and cut response time by 35% via Eloquent ORM optimization and
               Redis caching.
             </p>
           </div>
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
             <p class="text-purple-300 font-semibold">AWS Certified &amp; Serverless</p>
             <p class="text-gray-300 mt-1.5 leading-relaxed">
               AWS Certified Cloud Practitioner (07-2023); reduced maintenance effort by 60% migrating legacy PHP to
               Lambda &amp; Azure Functions.
             </p>
           </div>
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
             <p class="text-purple-300 font-semibold">Mobile-to-Backend Ownership</p>
             <p class="text-gray-300 mt-1.5 leading-relaxed">
               Delivered React Native (Expo) and native Java MVVM apps improving task completion by 40% and client
               engagement by 55%.
             </p>
           </div>
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
             <p class="text-purple-300 font-semibold">Production Reliability</p>
             <p class="text-gray-300 mt-1.5 leading-relaxed">
               Experience with CI/CD (GitHub Actions), PHPUnit, Docker, SQL Server, and end-to-end delivery.
@@ -769,6 +770,11 @@
       </footer>
     </div>
   </div>
+
+  <button id="backToTop" type="button" aria-label="Scroll back to top"
+    class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full bg-[#141519]/90 backdrop-blur-md border border-purple-500/50 text-purple-300 hover:bg-purple-600 hover:text-white flex items-center justify-center shadow-lg opacity-0 pointer-events-none translate-y-3 transition-all duration-300 btn-interactive">
+    ↑
+  </button>
 
   <script src="main.js"></script>
 </body>

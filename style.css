@@ -1,9 +1,10 @@
-/* Original dark #050505 background with soft static star layers & footer layout */
+/* Original dark #050505 background with parallax star layers & footer layout */
 
 body {
   font-family: "Inter", sans-serif;
   background: #050505;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body::before {
@@ -16,10 +17,15 @@ body::before {
     url("images/starts3.svg");
   background-repeat: repeat;
   background-size: 700px, 1000px, 1400px;
-  opacity: 0.8;
-  filter: brightness(0.9);
+  background-position:
+    0px calc(var(--scroll-y, 0px) * -0.05),
+    0px calc(var(--scroll-y, 0px) * -0.1),
+    0px calc(var(--scroll-y, 0px) * -0.16);
+  opacity: 0.85;
+  filter: brightness(0.92);
   z-index: -1;
   pointer-events: none;
+  will-change: background-position;
 }
 
 .footer-section {
