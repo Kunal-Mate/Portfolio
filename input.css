@@ -327,7 +327,72 @@ body.page-leaving {
   animation: popBounce 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Mobile View Rearrangement (< 768px): Photo -> Name & Profile -> Contact -> Education -> Experience -> Skills -> Projects -> Services -> Languages -> Certifications -> GitHub -> Contact Form */
+/* Smooth anchor offset & scroll fade-in for sections and cards */
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+html.reveal-ready .reveal-up {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+html.reveal-ready .reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Masonry layouts (Skills & Sections below Experience) */
+.skills-masonry {
+  column-count: 1;
+  column-gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .skills-masonry {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 768px) {
+  .skills-masonry {
+    column-count: 3;
+  }
+}
+
+.skills-masonry-item {
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  margin-bottom: 1rem;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+}
+
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+.masonry-item {
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+}
+
+/* Mobile View Rearrangement (< 768px): Photo -> Name & Profile -> Contact -> Education -> Experience -> Skills -> Projects -> Services -> Why Hire Me -> Languages -> Certifications -> GitHub -> Contact Form */
 @media (max-width: 767px) {
   #main-content {
     display: flex;
@@ -336,9 +401,16 @@ body.page-leaving {
     gap: 1.5rem;
   }
 
-  #main-content > aside,
-  #main-content > div {
+  #top-grid,
+  #top-grid > aside,
+  #top-grid > div,
+  #below-masonry {
     display: contents;
+  }
+
+  .masonry-item {
+    display: block;
+    margin-bottom: 0;
   }
 
   #photo-card { order: 1; }
@@ -349,10 +421,11 @@ body.page-leaving {
   #skills { order: 6; }
   #projects { order: 7; }
   #services { order: 8; }
-  #languages-card { order: 9; }
-  #certifications-card { order: 10; }
-  #github-activity { order: 11; }
-  #contact { order: 12; }
+  #why-hire-me { order: 9; }
+  #languages-card { order: 10; }
+  #certifications-card { order: 11; }
+  #github-activity { order: 12; }
+  #contact { order: 13; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -370,6 +443,12 @@ body.page-leaving {
   .detail-enter,
   .lightbox-bounce {
     animation: none !important;
+  }
+
+  html.reveal-ready .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   .glass:hover .glow,

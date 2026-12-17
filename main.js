@@ -1,6 +1,64 @@
 document.addEventListener("DOMContentLoaded", () => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Smooth anchor scrolling with fixed navbar offset
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const targetId = anchor.getAttribute("href");
+      if (!targetId || targetId === "#") return;
+      const targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
+      e.preventDefault();
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    });
+  });
+
+  // Scroll fade-in for sections and cards
+  let revealObserver = null;
+  function observeRevealElements(elements) {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("reveal-ready");
+
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          let visibleBatch = 0;
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const delay = Math.min(visibleBatch * 55, 220);
+            visibleBatch += 1;
+            el.style.transitionDelay = `${delay}ms`;
+            el.classList.add("is-visible");
+            revealObserver.unobserve(el);
+            setTimeout(() => {
+              el.classList.remove("reveal-up", "is-visible");
+              el.style.transitionDelay = "";
+            }, delay + 650);
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      );
+    }
+
+    elements.forEach((el) => {
+      if (!el || el.dataset.revealBound === "true") return;
+      el.dataset.revealBound = "true";
+      el.classList.add("reveal-up");
+      revealObserver.observe(el);
+    });
+  }
+
+  observeRevealElements(
+    document.querySelectorAll(
+      ".glass, #profile, #experience article, #skills .interactive-card, #services .interactive-card"
+    )
+  );
+
   // Mobile Menu Toggle (accessible)
   const toggleBtn = document.getElementById("menuToggle");
   const mobileMenu = document.getElementById("mobileMenu");
@@ -298,6 +356,10 @@ document.addEventListener("DOMContentLoaded", () => {
     cards.forEach((card) => {
       const tags = JSON.parse(card.dataset.tags || "[]");
       const matches = filterName === "All" || tags.includes(filterName);
+      if (filterName !== "All") {
+        card.classList.remove("reveal-up", "is-visible");
+        card.style.transitionDelay = "";
+      }
       if (matches) {
         card.classList.remove("is-filtered-out");
         visibleCount += 1;
@@ -352,6 +414,7 @@ document.addEventListener("DOMContentLoaded", () => {
       allProjects = Array.isArray(data.projects) ? data.projects : [];
       renderProjectCards(allProjects);
       applyFilter("All");
+      observeRevealElements(projectsGrid.querySelectorAll(".project-card"));
     } catch (err) {
       console.error("Project load error:", err);
       if (projectsErrorEl) projectsErrorEl.classList.remove("hidden");

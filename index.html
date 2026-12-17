@@ -69,11 +69,13 @@
     </nav>
   </header>
 
-  <!-- MAIN CENTERED CONTAINER (OLD DESKTOP 2-COLUMN VIEW) -->
-  <main id="main-content" class="max-w-4xl mx-auto pt-20 md:pt-28 px-4 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+  <!-- MAIN CENTERED CONTAINER -->
+  <main id="main-content" class="max-w-4xl mx-auto pt-20 md:pt-28 px-4 space-y-6">
 
-    <!-- LEFT COLUMN -->
-    <aside class="md:col-span-4 space-y-6">
+    <!-- TOP 2-COLUMN SECTION (Sidebar + Profile & Experience) -->
+    <div id="top-grid" class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <!-- LEFT COLUMN -->
+      <aside class="md:col-span-4 space-y-6">
       <!-- Profile Image Card -->
       <div id="photo-card" class="glass p-2 gradient-border flex justify-center items-center w-fit md:w-full mx-auto md:mx-0">
         <img src="images/fullimage1.jpeg" alt="Portrait of Kunal Madhukar Mate"
@@ -456,207 +458,174 @@
           </article>
         </div>
       </section>
+      </div>
+    </div>
 
-      <!-- Skills Grouped by Category -->
-      <section id="skills" class="glass p-6">
-        <div class="glow glow-top-left"></div>
-        <div class="glow glow-bottom-right"></div>
-        <h2 class="text-lg font-semibold mb-2 tracking-tight relative z-10">Skills</h2>
-        <div class="underline-bar mb-6 relative z-10"></div>
+    <!-- FULL-WIDTH SKILLS (Masonry Categories) -->
+    <section id="skills" class="glass p-6 w-full">
+      <div class="glow glow-top-left"></div>
+      <div class="glow glow-bottom-right"></div>
+      <h2 class="text-lg font-semibold mb-2 tracking-tight relative z-10">Skills</h2>
+      <div class="underline-bar mb-6 relative z-10"></div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 relative z-10">
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Frameworks</h3>
-            <div class="flex flex-wrap gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-purple-500/20 border border-purple-500/35 text-white">Laravel</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Node.js</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">React</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">React-Native</span>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Databases</h3>
-            <div class="flex flex-wrap gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-purple-500/20 border border-purple-500/35 text-white">MySQL</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">MSSQL / SSMS</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Redis</span>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card sm:col-span-2">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Cloud &amp; DevOps</h3>
-            <div class="flex flex-wrap gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-purple-500/20 border border-purple-500/35 text-white">AWS (EC2, S3,
-                RDS, Lambda, CloudFormation, Amplify)</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Azure</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Docker</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">CI/CD (GitHub
-                Actions)</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Serverless
-                Architecture</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Microservices</span>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Languages</h3>
-            <div class="flex flex-wrap gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-purple-500/20 border border-purple-500/35 text-white">PHP</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">JavaScript</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">HTML</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">CSS</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">jQuery</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Python</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Java</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">XML</span>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Tools &amp; IDEs</h3>
-            <div class="flex flex-wrap gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Git</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">GitHub</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Postman</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">PHPUnit</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Composer</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Android Studio</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">VS Code</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">XAMPP</span>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card sm:col-span-2">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Practices</h3>
-            <div class="flex flex-wrap gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">RESTful API
-                Design</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">MVC</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Unit Testing</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Git Workflows</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Linux</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Selected Works with Filter -->
-      <section id="projects" class="glass p-6">
-        <div class="glow glow-top-left"></div>
-        <div class="glow glow-bottom-right"></div>
-
-        <div class="flex flex-wrap items-end justify-between gap-2 relative z-10">
-          <div>
-            <h2 class="text-lg font-semibold mb-2 tracking-tight">Selected Works</h2>
-            <div class="underline-bar"></div>
-          </div>
-          <p id="projectCount" class="text-xs text-gray-400" aria-live="polite"></p>
-        </div>
-
-        <div id="projectFilters" role="group" aria-label="Filter projects by technology"
-          class="flex flex-wrap gap-2 mt-5 mb-6 relative z-10">
-          <button type="button" data-filter="All" aria-pressed="true"
-            class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
-            All
-          </button>
-          <button type="button" data-filter="PHP / Laravel" aria-pressed="false"
-            class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
-            PHP / Laravel
-          </button>
-          <button type="button" data-filter="React / React Native" aria-pressed="false"
-            class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
-            React / React Native
-          </button>
-          <button type="button" data-filter="AWS" aria-pressed="false"
-            class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
-            AWS
-          </button>
-          <button type="button" data-filter="MySQL / SQL Server" aria-pressed="false"
-            class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
-            MySQL / SQL Server
-          </button>
-          <button type="button" data-filter="Android / Java" aria-pressed="false"
-            class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
-            Android / Java
-          </button>
-        </div>
-
-        <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 relative z-10"></div>
-        <p id="projectsError" class="hidden text-sm text-red-300 mt-4 relative z-10">Unable to load projects right now.
-        </p>
-      </section>
-
-      <!-- Freelance Services & Why Hire Me -->
-      <section id="services" class="space-y-5">
-        <div class="glass p-6">
-          <div class="glow glow-top-right"></div>
-          <h2 class="text-lg font-semibold mb-2 relative z-10">Freelance Services</h2>
-          <div class="underline-bar mb-5 relative z-10"></div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 relative z-10">
-            <article class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
-              <h3 class="text-sm font-semibold text-white">PHP / Laravel APIs &amp; CRMs</h3>
-              <p class="text-xs text-gray-300 mt-2 leading-relaxed">
-                Multi-tenant CRMs, RESTful APIs, role-based access, Razorpay/PhonePe/Delhivery integrations, and
-                MySQL/Redis tuning.
-              </p>
-            </article>
-            <article class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
-              <h3 class="text-sm font-semibold text-white">React &amp; React Native</h3>
-              <p class="text-xs text-gray-300 mt-2 leading-relaxed">
-                Cross-platform Expo mobile apps and React admin dashboards with OTP/KYC flows, maps, and push
-                notifications.
-              </p>
-            </article>
-            <article class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
-              <h3 class="text-sm font-semibold text-white">AWS Cloud &amp; Serverless</h3>
-              <p class="text-xs text-gray-300 mt-2 leading-relaxed">
-                EC2, S3, RDS, Lambda, CloudFormation IaC, CI/CD pipelines, and legacy PHP migrations to serverless.
-              </p>
-            </article>
+      <div class="skills-masonry relative z-10">
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card skills-masonry-item">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Frameworks</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-purple-500/20 border border-purple-500/35 text-white">Laravel</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Node.js</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">React</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">React-Native</span>
           </div>
         </div>
 
-        <div class="glass p-6">
-          <div class="glow glow-bottom-left"></div>
-          <h2 class="text-lg font-semibold mb-2 relative z-10">Why Hire Me</h2>
-          <div class="underline-bar mb-5 relative z-10"></div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs relative z-10">
-            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-              <p class="text-purple-300 font-semibold">High-Throughput Laravel &amp; MySQL</p>
-              <p class="text-gray-300 mt-1.5 leading-relaxed">
-                Built APIs handling 10K+ daily requests and cut response time by 35% via Eloquent ORM optimization and
-                Redis caching.
-              </p>
-            </div>
-            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-              <p class="text-purple-300 font-semibold">AWS Certified &amp; Serverless</p>
-              <p class="text-gray-300 mt-1.5 leading-relaxed">
-                AWS Certified Cloud Practitioner (07-2023); reduced maintenance effort by 60% migrating legacy PHP to
-                Lambda &amp; Azure Functions.
-              </p>
-            </div>
-            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-              <p class="text-purple-300 font-semibold">Mobile-to-Backend Ownership</p>
-              <p class="text-gray-300 mt-1.5 leading-relaxed">
-                Delivered React Native (Expo) and native Java MVVM apps improving task completion by 40% and client
-                engagement by 55%.
-              </p>
-            </div>
-            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-              <p class="text-purple-300 font-semibold">Production Reliability</p>
-              <p class="text-gray-300 mt-1.5 leading-relaxed">
-                Experience with CI/CD (GitHub Actions), PHPUnit, Docker, SQL Server, and end-to-end delivery.
-              </p>
-            </div>
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card skills-masonry-item">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Cloud &amp; DevOps</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-purple-500/20 border border-purple-500/35 text-white">AWS (EC2, S3,
+              RDS, Lambda, CloudFormation, Amplify)</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Azure</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Docker</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">CI/CD (GitHub
+              Actions)</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Serverless
+              Architecture</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Microservices</span>
           </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card skills-masonry-item">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Databases</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-purple-500/20 border border-purple-500/35 text-white">MySQL</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">MSSQL / SSMS</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Redis</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card skills-masonry-item">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Languages</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-purple-500/20 border border-purple-500/35 text-white">PHP</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">HTML</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">CSS</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">jQuery</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Python</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Java</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">XML</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card skills-masonry-item">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Tools &amp; IDEs</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Git</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">GitHub</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Postman</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">PHPUnit</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Composer</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Android Studio</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">VS Code</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">XAMPP</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card skills-masonry-item">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Practices</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">RESTful API
+              Design</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">MVC</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Unit Testing</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Git Workflows</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Linux</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL-WIDTH PROJECTS WITH FILTER -->
+    <section id="projects" class="glass p-6 w-full">
+      <div class="glow glow-top-left"></div>
+      <div class="glow glow-bottom-right"></div>
+
+      <div class="flex flex-wrap items-end justify-between gap-2 relative z-10">
+        <div>
+          <h2 class="text-lg font-semibold mb-2 tracking-tight">Selected Works</h2>
+          <div class="underline-bar"></div>
+        </div>
+        <p id="projectCount" class="text-xs text-gray-400" aria-live="polite"></p>
+      </div>
+
+      <div id="projectFilters" role="group" aria-label="Filter projects by technology"
+        class="flex flex-wrap gap-2 mt-5 mb-6 relative z-10">
+        <button type="button" data-filter="All" aria-pressed="true"
+          class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
+          All
+        </button>
+        <button type="button" data-filter="PHP / Laravel" aria-pressed="false"
+          class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
+          PHP / Laravel
+        </button>
+        <button type="button" data-filter="React / React Native" aria-pressed="false"
+          class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
+          React / React Native
+        </button>
+        <button type="button" data-filter="AWS" aria-pressed="false"
+          class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
+          AWS
+        </button>
+        <button type="button" data-filter="MySQL / SQL Server" aria-pressed="false"
+          class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
+          MySQL / SQL Server
+        </button>
+        <button type="button" data-filter="Android / Java" aria-pressed="false"
+          class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
+          Android / Java
+        </button>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 relative z-10"></div>
+      <p id="projectsError" class="hidden text-sm text-red-300 mt-4 relative z-10">Unable to load projects right now.
+      </p>
+    </section>
+
+    <!-- MASONRY SECTIONS BELOW EXPERIENCE & PROJECTS -->
+    <div id="below-masonry" class="masonry-grid">
+
+      <!-- Freelance Services -->
+      <section id="services" class="glass p-6 masonry-item">
+        <div class="glow glow-top-right"></div>
+        <h2 class="text-lg font-semibold mb-2 relative z-10">Freelance Services</h2>
+        <div class="underline-bar mb-5 relative z-10"></div>
+
+        <div class="grid grid-cols-1 gap-3 relative z-10">
+          <article class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
+            <h3 class="text-sm font-semibold text-white">PHP / Laravel APIs &amp; CRMs</h3>
+            <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+              Multi-tenant CRMs, RESTful APIs, role-based access, Razorpay/PhonePe/Delhivery integrations, and
+              MySQL/Redis tuning.
+            </p>
+          </article>
+          <article class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
+            <h3 class="text-sm font-semibold text-white">React &amp; React Native</h3>
+            <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+              Cross-platform Expo mobile apps and React admin dashboards with OTP/KYC flows, maps, and push
+              notifications.
+            </p>
+          </article>
+          <article class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
+            <h3 class="text-sm font-semibold text-white">AWS Cloud &amp; Serverless</h3>
+            <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+              EC2, S3, RDS, Lambda, CloudFormation IaC, CI/CD pipelines, and legacy PHP migrations to serverless.
+            </p>
+          </article>
         </div>
       </section>
 
       <!-- GitHub Contributions -->
-      <section id="github-activity" class="glass p-6">
+      <section id="github-activity" class="glass p-6 masonry-item">
         <div class="glow glow-top-left"></div>
         <div class="glow glow-bottom-right"></div>
 
@@ -669,14 +638,51 @@
         </div>
         <div class="underline-bar mb-4 relative z-10"></div>
 
-        <div class="bg-black/30 p-4 rounded-xl relative z-10">
+        <div class="bg-black/30 p-3 rounded-xl relative z-10">
           <img src="https://streak-stats.demolab.com?user=Kunal-Mate&theme=tokyonight&hide_border=true"
             alt="GitHub contribution streak statistics for Kunal-Mate" loading="lazy" class="w-full rounded-xl">
         </div>
       </section>
 
+      <!-- Why Hire Me -->
+      <section id="why-hire-me" class="glass p-6 masonry-item">
+        <div class="glow glow-bottom-left"></div>
+        <h2 class="text-lg font-semibold mb-2 relative z-10">Why Hire Me</h2>
+        <div class="underline-bar mb-5 relative z-10"></div>
+
+        <div class="grid grid-cols-1 gap-3 text-xs relative z-10">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-purple-300 font-semibold">High-Throughput Laravel &amp; MySQL</p>
+            <p class="text-gray-300 mt-1.5 leading-relaxed">
+              Built APIs handling 10K+ daily requests and cut response time by 35% via Eloquent ORM optimization and
+              Redis caching.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-purple-300 font-semibold">AWS Certified &amp; Serverless</p>
+            <p class="text-gray-300 mt-1.5 leading-relaxed">
+              AWS Certified Cloud Practitioner (07-2023); reduced maintenance effort by 60% migrating legacy PHP to
+              Lambda &amp; Azure Functions.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-purple-300 font-semibold">Mobile-to-Backend Ownership</p>
+            <p class="text-gray-300 mt-1.5 leading-relaxed">
+              Delivered React Native (Expo) and native Java MVVM apps improving task completion by 40% and client
+              engagement by 55%.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-purple-300 font-semibold">Production Reliability</p>
+            <p class="text-gray-300 mt-1.5 leading-relaxed">
+              Experience with CI/CD (GitHub Actions), PHPUnit, Docker, SQL Server, and end-to-end delivery.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <!-- Contact Form -->
-      <section id="contact" class="glass p-6">
+      <section id="contact" class="glass p-6 masonry-item">
         <div class="glow glow-top-left"></div>
         <div class="glow glow-bottom-right"></div>
 
@@ -690,7 +696,7 @@
           <input type="hidden" name="_subject" value="New Portfolio Contact!">
           <input type="hidden" name="_next" value="https://kunalmate.dev/?success=true">
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="contactName" class="sr-only">Your Name</label>
               <input id="contactName" type="text" name="name" required placeholder="Your Name"
