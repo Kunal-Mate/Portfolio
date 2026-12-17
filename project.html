@@ -376,6 +376,12 @@
 
           if (!prefersReducedMotion && "IntersectionObserver" in window) {
             const scrollProgress = document.getElementById("scrollProgress");
+            let maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            const refreshMaxScroll = () => {
+              maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            };
+            window.addEventListener("resize", refreshMaxScroll, { passive: true });
+
             let ticking = false;
             window.addEventListener(
               "scroll",
@@ -383,11 +389,8 @@
                 if (ticking) return;
                 ticking = true;
                 requestAnimationFrame(() => {
-                  const y = window.scrollY;
-                  document.documentElement.style.setProperty("--scroll-y", `${y}px`);
                   if (scrollProgress) {
-                    const max = document.documentElement.scrollHeight - window.innerHeight;
-                    const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+                    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
                     scrollProgress.style.transform = `scaleX(${progress})`;
                   }
                   ticking = false;
@@ -404,26 +407,25 @@
               (entries) => {
                 let batch = 0;
                 entries.forEach((entry) => {
+                  if (!entry.isIntersecting) return;
                   const el = entry.target;
-                  if (entry.isIntersecting) {
-                    const delay = Math.min(batch * 55, 220);
-                    batch += 1;
-                    el.style.transitionDelay = `${delay}ms`;
-                    el.classList.add("is-visible");
-                  } else {
-                    el.dataset.revealFrom = entry.boundingClientRect.top > 0 ? "bottom" : "top";
-                    el.style.transitionDelay = "0ms";
-                    el.classList.remove("is-visible");
-                  }
+                  const delay = Math.min(batch * 35, 140);
+                  batch += 1;
+                  el.style.transitionDelay = `${delay}ms`;
+                  el.classList.add("is-visible");
+                  observer.unobserve(el);
+                  setTimeout(() => {
+                    el.classList.remove("reveal-up", "is-visible");
+                    el.style.transitionDelay = "";
+                  }, delay + 460);
                 });
               },
-              { threshold: 0.01, rootMargin: "0px 0px -16px 0px" }
+              { threshold: 0.02, rootMargin: "0px 0px -12px 0px" }
             );
 
             requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                revealTargets.forEach((el) => observer.observe(el));
-              });
+              refreshMaxScroll();
+              revealTargets.forEach((el) => observer.observe(el));
             });
           }
         })

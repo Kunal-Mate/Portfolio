@@ -1,46 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Smooth eased scrolling (cancels immediately on user wheel/touch)
-  let activeScrollAnim = null;
-  function cancelActiveScroll() {
-    if (activeScrollAnim !== null) {
-      cancelAnimationFrame(activeScrollAnim);
-      activeScrollAnim = null;
-    }
-  }
-  window.addEventListener("wheel", cancelActiveScroll, { passive: true });
-  window.addEventListener("touchstart", cancelActiveScroll, { passive: true });
-
-  function smoothScrollTo(targetY, duration = 680) {
-    const destination = Math.max(0, targetY);
-    if (prefersReducedMotion) {
-      window.scrollTo(0, destination);
-      return;
-    }
-    cancelActiveScroll();
-    const startY = window.scrollY;
-    const distance = destination - startY;
-    if (Math.abs(distance) < 2) return;
-    let startTime = null;
-
-    function step(timestamp) {
-      if (startTime === null) startTime = timestamp;
-      const elapsed = timestamp - startTime;
-      const t = Math.min(1, elapsed / duration);
-      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      window.scrollTo(0, startY + distance * eased);
-      if (t < 1) {
-        activeScrollAnim = requestAnimationFrame(step);
-      } else {
-        activeScrollAnim = null;
-      }
-    }
-
-    activeScrollAnim = requestAnimationFrame(step);
+  // Smooth anchor scrolling using native compositor-accelerated smooth scroll
+  function scrollToPosition(targetY) {
+    window.scrollTo({
+      top: Math.max(0, targetY),
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
   }
 
-  // Smooth anchor scrolling with fixed navbar offset
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (e) => {
       const targetId = anchor.getAttribute("href");
@@ -49,11 +17,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!targetEl) return;
       e.preventDefault();
       const top = targetEl.getBoundingClientRect().top + window.scrollY - 96;
-      smoothScrollTo(top);
+      scrollToPosition(top);
     });
   });
 
-  // Back to top button, scroll progress bar, parallax starfield & active nav highlight
+  // Back to top, scroll progress bar & active nav highlight (zero layout reads on scroll)
   const scrollProgressEl = document.getElementById("scrollProgress");
   const backToTopBtn = document.getElementById("backToTop");
   const navLinks = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
@@ -66,63 +34,66 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   if (backToTopBtn) {
-    backToTopBtn.addEventListener("click", () => smoothScrollTo(0));
+    backToTopBtn.addEventListener("click", () => scrollToPosition(0));
   }
 
-  function updateOnScroll() {
-    const y = window.scrollY;
-    if (!prefersReducedMotion) {
-      document.documentElement.style.setProperty("--scroll-y", `${y}px`);
-    }
+  let cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  function refreshScrollBounds() {
+    cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+  window.addEventListener("resize", refreshScrollBounds, { passive: true });
+  window.addEventListener("load", refreshScrollBounds, { once: true });
 
+  if ("IntersectionObserver" in window && navSections.length > 0) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const activeId = entry.target.id;
+          navLinks.forEach((link) => {
+            link.classList.toggle("nav-link-active", link.getAttribute("href") === `#${activeId}`);
+          });
+        });
+      },
+      { rootMargin: "-25% 0px -65% 0px", threshold: 0 }
+    );
+    navSections.forEach((sec) => navObserver.observe(sec));
+  }
+
+  let lastBackToTopState = null;
+  let scrollTicking = false;
+  function updateScrollUI() {
+    const y = window.scrollY;
     if (scrollProgressEl) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      const progress = cachedMaxScroll > 0 ? Math.min(1, Math.max(0, y / cachedMaxScroll)) : 0;
       scrollProgressEl.style.transform = `scaleX(${progress})`;
     }
-
     if (backToTopBtn) {
       const showTop = y > 360;
-      backToTopBtn.classList.toggle("opacity-0", !showTop);
-      backToTopBtn.classList.toggle("pointer-events-none", !showTop);
-      backToTopBtn.classList.toggle("translate-y-3", !showTop);
-    }
-
-    if (navSections.length > 0) {
-      let currentId = navSections[0].id;
-      const offset = 150;
-      navSections.forEach((sec) => {
-        const rect = sec.getBoundingClientRect();
-        if (rect.top <= offset) {
-          currentId = sec.id;
-        }
-      });
-      if (window.innerHeight + y >= document.documentElement.scrollHeight - 24) {
-        currentId = navSections[navSections.length - 1].id;
+      if (showTop !== lastBackToTopState) {
+        lastBackToTopState = showTop;
+        backToTopBtn.classList.toggle("opacity-0", !showTop);
+        backToTopBtn.classList.toggle("pointer-events-none", !showTop);
+        backToTopBtn.classList.toggle("translate-y-3", !showTop);
       }
-      navLinks.forEach((link) => {
-        const matches = link.getAttribute("href") === `#${currentId}`;
-        link.classList.toggle("nav-link-active", matches);
-      });
     }
   }
 
-  let scrollTicking = false;
   window.addEventListener(
     "scroll",
     () => {
       if (scrollTicking) return;
       scrollTicking = true;
       requestAnimationFrame(() => {
-        updateOnScroll();
+        updateScrollUI();
         scrollTicking = false;
       });
     },
     { passive: true }
   );
-  updateOnScroll();
+  updateScrollUI();
 
-  // Scroll fade-in & slide-up for sections and cards
+  // Lightweight one-shot scroll reveal (zero compositor churn after reveal)
   let revealObserver = null;
   function observeRevealElements(elements) {
     if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
@@ -133,21 +104,20 @@ document.addEventListener("DOMContentLoaded", () => {
         (entries) => {
           let visibleBatch = 0;
           entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
             const el = entry.target;
-            if (el.dataset.revealDisabled === "true") return;
-            if (entry.isIntersecting) {
-              const delay = Math.min(visibleBatch * 65, 260);
-              visibleBatch += 1;
-              el.style.transitionDelay = `${delay}ms`;
-              el.classList.add("is-visible");
-            } else {
-              el.dataset.revealFrom = entry.boundingClientRect.top > 0 ? "bottom" : "top";
-              el.style.transitionDelay = "0ms";
-              el.classList.remove("is-visible");
-            }
+            const delay = Math.min(visibleBatch * 35, 140);
+            visibleBatch += 1;
+            el.style.transitionDelay = `${delay}ms`;
+            el.classList.add("is-visible");
+            revealObserver.unobserve(el);
+            setTimeout(() => {
+              el.classList.remove("reveal-up", "is-visible");
+              el.style.transitionDelay = "";
+            }, delay + 460);
           });
         },
-        { threshold: 0.01, rootMargin: "0px 0px -16px 0px" }
+        { threshold: 0.02, rootMargin: "0px 0px -12px 0px" }
       );
     }
 
@@ -158,9 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        targets.forEach((el) => revealObserver.observe(el));
-      });
+      targets.forEach((el) => revealObserver.observe(el));
     });
   }
 
@@ -517,6 +485,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     }
+    refreshScrollBounds();
   }
 
   async function initProjects() {
@@ -528,6 +497,7 @@ document.addEventListener("DOMContentLoaded", () => {
       allProjects = Array.isArray(data.projects) ? data.projects : [];
       renderProjectCards(allProjects);
       applyFilter("All");
+      refreshScrollBounds();
       observeRevealElements(projectsGrid.querySelectorAll(".project-card"));
     } catch (err) {
       console.error("Project load error:", err);
