@@ -2,258 +2,383 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Kunal Madhukar Mate | Laravel Backend Specialist & AWS Cloud Developer</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <link rel="stylesheet" href="style.css">
-
+  <meta charset="UTF-8">
+  <title>Project Case Study | Kunal Madhukar Mate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detailed technical case study from Kunal Madhukar Mate's developer portfolio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="output.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center">
-            <div>
-                <span id="type" class="px-3 py-1 text-xs rounded-full bg-purple-500/20 text-purple-400">
-                </span>
-                <h1 id="title" class="text-4xl font-bold mt-4"></h1>
+<body class="text-white antialiased">
+  <a href="#project-main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-purple-600 focus:text-white focus:text-sm">
+    Skip to project details
+  </a>
 
-                <p id="summary" class="text-gray-400 mt-4 leading-relaxed"></p>
-
-                <div class="flex flex-col sm:flex-row gap-4 mt-8">
-                    <a id="livedemo" class="px-6 py-3 bg-purple-600 rounded-lg hover:bg-purple-700 transition">
-                        Live Demo
-                    </a>
-                    <a id="github" class="px-6 py-3 border border-gray-700 rounded-lg hover:bg-gray-800 transition">
-                        GitHub
-                    </a>
-                </div>
-            </div>
-            <div>
-                <img id="banner" src="" class="rounded-2xl shadow-xl w-full max-h-[400px] object-cover">
-            </div>
-        </div>
-
-        <!-- Tech Stack -->
-        <div class="mt-20">
-            <h2 class="text-2xl font-semibold mb-8">Tech Stack</h2>
-            <div id="tech" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
-        </div>
-
-        <div class="mt-20">
-            <h2 class="text-2xl font-semibold mb-8">System Architecture</h2>
-            <div id="architecture" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6"></div>
-        </div>
-
-        <div class="mt-20">
-            <h2 class="text-2xl font-semibold mb-8">Waterfall Development Process</h2>
-            <div id="process" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"></div>
-        </div>
-
-        <!-- Features -->
-        <div class="mt-20">
-            <h2 class="text-2xl font-semibold mb-8">Key Features</h2>
-            <div id="features" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
-        </div>
-
-        <div class="mt-16">
-            <h2 class="text-2xl font-semibold mb-6">Project Overview</h2>
-            <div class="glass p-8 rounded-xl">
-                <div class="glow glow-lg glow-top-right"></div>
-                <p id="description" class="text-gray-400 leading-relaxed"></p>
-            </div>
-        </div>
-
-        <div class="mt-20">
-            <h2 class="text-2xl font-semibold mb-8">System Workflow</h2>
-            <div id="workflow" class="glass p-8 rounded-xl"></div>
-        </div>
-
-        <!-- Project Gallery -->
-        <div class="mt-20">
-            <h2 class="text-2xl font-semibold mb-8">Project Screenshots</h2>
-            <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
-        </div>
-
-        <!-- Back Button -->
-        <div class="mt-16 text-center">
-            <a href="./index.html" class="px-8 py-3 border border-gray-700 rounded-lg hover:bg-gray-800 transition">
-                Back to Portfolio
-            </a>
-        </div>
+  <!-- NAVBAR -->
+  <header class="fixed top-4 left-0 w-full z-40 px-4">
+    <div
+      class="max-w-5xl mx-auto flex justify-between items-center bg-[#141519]/80 backdrop-blur-md border border-white/10 rounded-2xl px-6 py-3">
+      <a href="./index.html#projects"
+        class="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white transition">
+        <span aria-hidden="true">←</span>
+        <span>Back to Portfolio</span>
+      </a>
+      <a href="/public/assets/aistudio/Resume.docx__1__79b02bbc.pdf" download="Kunal_Madhukar_Mate_Resume.pdf"
+        class="text-xs sm:text-sm px-4 py-2 rounded-xl border border-purple-500 text-purple-400 hover:bg-purple-600 hover:text-white btn-interactive">
+        Download Resume
+      </a>
     </div>
-    <div id="lightbox" class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 opacity-0 pointer-events-none transition-opacity duration-300">
-  <div id="lightbox-inner" class="relative max-w-4xl w-full mx-4">
-    <img id="lightbox-img" src="" class="w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl" />
-    <button onclick="closeLightbox()"
-      class="absolute -top-4 -right-4 w-9 h-9 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 rounded-full text-white text-lg flex items-center justify-center transition">
-      ✕
-    </button>
+  </header>
+
+  <main id="project-main" class="max-w-4xl mx-auto px-4 pt-28 pb-10 space-y-8">
+    <!-- Not Found -->
+    <div id="notFound" class="hidden glass p-8 text-center space-y-4">
+      <h1 class="text-2xl font-bold text-white">Project Not Found</h1>
+      <p class="text-sm text-gray-400">The requested project could not be found.</p>
+      <a href="./index.html#projects"
+        class="inline-block px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-medium btn-interactive">
+        Return to Projects
+      </a>
+    </div>
+
+    <!-- Detail Content -->
+    <div id="projectContent" class="space-y-8">
+      <!-- Hero -->
+      <section class="glass p-6">
+        <div class="glow glow-top-right"></div>
+        <div class="glow glow-bottom-left"></div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="md:col-span-7 space-y-4">
+            <span id="type"
+              class="inline-block px-3 py-1 text-xs font-medium rounded-full bg-purple-500/20 text-purple-400">
+            </span>
+            <h1 id="title" class="text-2xl sm:text-3xl font-bold text-white tracking-tight"></h1>
+            <p id="summary" class="text-sm text-gray-300 leading-relaxed"></p>
+            <div id="tags" class="flex flex-wrap gap-2 pt-1"></div>
+            <div id="actionLinks" class="flex flex-wrap gap-3 pt-2"></div>
+          </div>
+
+          <div class="md:col-span-5">
+            <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0d1017]">
+              <img id="banner" src="images/placeholder-project.svg" alt="Project preview"
+                class="w-full aspect-video object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problem & What It Does -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="glass p-6 space-y-3">
+          <div class="glow glow-sm glow-top-left"></div>
+          <h2 class="text-lg font-semibold text-white relative z-10">The Problem</h2>
+          <div class="underline-bar relative z-10"></div>
+          <p id="problem" class="text-sm text-gray-300 leading-relaxed pt-1 relative z-10"></p>
+        </article>
+
+        <article class="glass p-6 space-y-3">
+          <div class="glow glow-sm glow-bottom-right"></div>
+          <h2 class="text-lg font-semibold text-white relative z-10">What It Does</h2>
+          <div class="underline-bar relative z-10"></div>
+          <p id="whatItDoes" class="text-sm text-gray-300 leading-relaxed pt-1 relative z-10"></p>
+        </article>
+      </section>
+
+      <!-- My Contribution -->
+      <section class="glass p-6 space-y-4">
+        <div class="glow glow-top-right"></div>
+        <h2 class="text-lg font-semibold text-white relative z-10">My Contribution</h2>
+        <div class="underline-bar relative z-10"></div>
+        <ul id="contribution" class="list-disc pl-5 space-y-2 text-sm text-gray-300 leading-relaxed relative z-10"></ul>
+      </section>
+
+      <!-- Stack & Architecture -->
+      <section class="glass p-6 space-y-5">
+        <div class="glow glow-bottom-right"></div>
+        <div class="relative z-10">
+          <h2 class="text-lg font-semibold text-white mb-2">Tech Stack</h2>
+          <div class="underline-bar"></div>
+        </div>
+        <div id="tech" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 relative z-10"></div>
+      </section>
+
+      <section class="glass p-6 space-y-5">
+        <div class="glow glow-bottom-left"></div>
+        <div class="relative z-10">
+          <h2 class="text-lg font-semibold text-white mb-2">System Architecture</h2>
+          <div class="underline-bar"></div>
+        </div>
+        <div id="architecture" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 relative z-10"></div>
+      </section>
+
+      <!-- Features & Workflow -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass p-6 space-y-4">
+          <div class="glow glow-sm glow-top-left"></div>
+          <h2 class="text-lg font-semibold text-white relative z-10">Key Features</h2>
+          <div class="underline-bar relative z-10"></div>
+          <ul id="features" class="list-disc pl-5 space-y-2 text-sm text-gray-300 relative z-10"></ul>
+        </div>
+
+        <div class="glass p-6 space-y-4">
+          <div class="glow glow-sm glow-bottom-right"></div>
+          <h2 class="text-lg font-semibold text-white relative z-10">System Workflow</h2>
+          <div class="underline-bar relative z-10"></div>
+          <ol id="workflow" class="list-decimal pl-5 space-y-2 text-sm text-gray-300 relative z-10"></ol>
+        </div>
+      </section>
+
+      <!-- Development Process -->
+      <section class="glass p-6 space-y-5">
+        <div class="glow glow-bottom-right"></div>
+        <div class="relative z-10">
+          <h2 class="text-lg font-semibold text-white mb-2">Development Process</h2>
+          <div class="underline-bar"></div>
+        </div>
+        <div id="process" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 relative z-10"></div>
+      </section>
+
+      <!-- Screenshots -->
+      <section class="glass p-6 space-y-5">
+        <div class="glow glow-top-left"></div>
+        <div class="relative z-10">
+          <h2 class="text-lg font-semibold text-white mb-2">Screenshots</h2>
+          <div class="underline-bar"></div>
+        </div>
+        <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 relative z-10"></div>
+      </section>
+
+      <div class="pt-4 text-center">
+        <a href="./index.html#projects"
+          class="inline-block px-6 py-2.5 border border-white/15 bg-white/5 hover:bg-white/10 rounded-xl text-sm text-gray-200 btn-interactive">
+          ← Back to Portfolio
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview"
+    class="fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center z-50 opacity-0 pointer-events-none transition-opacity duration-200 px-4">
+    <div id="lightbox-inner" class="relative max-w-4xl w-full">
+      <img id="lightbox-img" src="" alt="Expanded project screenshot"
+        class="w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl border border-white/15" />
+      <button id="closeLightboxBtn" type="button" aria-label="Close screenshot preview"
+        class="absolute -top-3 -right-3 w-9 h-9 bg-[#141519] hover:bg-purple-600 border border-white/25 rounded-full text-white text-base flex items-center justify-center btn-interactive">
+        ✕
+      </button>
+    </div>
   </div>
-</div>
 
-    <div class="footer-section mt-10">
-        <img src="images/footer.svg" class="footer-bg">
-        <div class="footer-content text-center">
-            <div class="footer-profile">
-                <img src="images/profile.jpeg" class="profile-img">
-            </div>
-            <p class="footer-title">Feel Free to Reach Out</p>
-            <p class="footer-subtitle">Let's start a productive conversation</p>
-            <a href="mailto:your@email.com" class="footer-btn">
-                Send Email
-            </a>
-            <hr class="footer-line">
-            <footer class="footer-copy flex items-center justify-center gap-2 text-center">
-                <span>
-                    © 2026 Kunal Madhukar Mate | Building Scalable Backend Systems & Cloud-Ready Applications |
-                </span>
-                <img src="https://flagpedia.net/data/flags/w580/in.webp" alt="India Flag"
-                    class="w-6 h-4 object-cover rounded-sm">
-            </footer>
-        </div>
+  <!-- FOOTER -->
+  <div class="footer-section mt-10">
+    <img src="images/footer.svg" alt="" aria-hidden="true" class="footer-bg">
+    <div class="footer-content text-center">
+      <div class="footer-profile">
+        <img src="images/profile.jpeg" alt="Kunal Madhukar Mate" class="profile-img">
+      </div>
+      <p class="footer-title">Feel Free to Reach Out</p>
+      <p class="footer-subtitle">Let's start a productive conversation</p>
+      <a href="mailto:kunalm.mate@gmail.com" class="footer-btn">
+        Send Email
+      </a>
+      <hr class="footer-line">
+      <footer class="footer-copy flex flex-wrap items-center justify-center gap-2 text-center">
+        <span>© 2026 Kunal Madhukar Mate | Building Scalable Backend Systems &amp; Cloud-Ready Applications |</span>
+        <img src="https://flagpedia.net/data/flags/w580/in.webp" alt="India Flag"
+          class="w-6 h-4 object-cover rounded-sm" loading="lazy">
+      </footer>
     </div>
+  </div>
 
+  <script>
+    (function () {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const projectContent = document.getElementById("projectContent");
+      const notFound = document.getElementById("notFound");
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.16/dist/lenis.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+      try {
+        const transitioned = sessionStorage.getItem("portfolioTransitionProject");
+        if (transitioned && !prefersReducedMotion && projectContent) {
+          projectContent.classList.add("detail-enter");
+        }
+        sessionStorage.removeItem("portfolioTransitionProject");
+      } catch {
+        // ignore storage errors
+      }
 
-    <script>
-        lucide.createIcons();
-    </script>
-    <script src="main.js"></script>
+      const params = new URLSearchParams(window.location.search);
+      const projectId = params.get("id");
 
-    <script>
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxInner = document.getElementById("lightbox-inner");
+      const closeLightboxBtn = document.getElementById("closeLightboxBtn");
 
-        const params = new URLSearchParams(window.location.search)
-        const projectId = params.get("id")
-        fetch("projects.json")
-            .then(res => res.json())
-            .then(data => {
-                const project = data.projects.find(p => p.id === projectId)
-                if (!project) {
-                    document.body.innerHTML =
-                        "<h1 class='text-center mt-20 text-3xl'>Project Not Found</h1>"
-                    return
-                }
-                document.getElementById("title").innerText = project.title
-                document.getElementById("type").innerText = project.type
-                document.getElementById("banner").src = project.banner
-                document.getElementById("summary").innerText = project.summary
-                document.getElementById("description").innerText = project.description
-                document.getElementById("livedemo").href = project.live_demo
-                document.getElementById("github").href = project.github
+      function openLightbox(src, altText) {
+        lightboxImg.src = src;
+        lightboxImg.alt = altText || "Project screenshot";
+        lightbox.classList.remove("opacity-0", "pointer-events-none");
+        if (!prefersReducedMotion) {
+          lightboxInner.classList.remove("lightbox-bounce");
+          void lightboxInner.offsetWidth;
+          lightboxInner.classList.add("lightbox-bounce");
+        }
+        closeLightboxBtn.focus();
+      }
 
-                // TECH STACK
-                let techHTML = ""
-                project.tech_stack.forEach(t => {
-                    techHTML += `
-                    <div class="glass p-6 rounded-xl text-center">
-                     <div class="glow glow-bottom-right"></div>
-                        <p class="text-purple-400 font-semibold">${t.technology}</p>
-                        <p class="text-sm text-gray-400 mt-2">${t.layer}</p>
-                    </div>`
-                })
+      function closeLightbox() {
+        lightbox.classList.add("opacity-0", "pointer-events-none");
+      }
 
-                // FEATURES
-                let featureHTML = ""
-                project.features.forEach(f => {
-                    featureHTML += `
-                    <div class="glass p-6 rounded-xl">
-                     <div class="glow glow-top-left"></div>
+      closeLightboxBtn.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !lightbox.classList.contains("pointer-events-none")) {
+          closeLightbox();
+        }
+      });
 
-                        <h3 class="font-semibold text-lg">${f}</h3>
-                    </div>`
-                })
+      fetch("projects.json")
+        .then((res) => res.json())
+        .then((data) => {
+          const project = (data.projects || []).find((p) => p.id === projectId);
+          if (!project) {
+            projectContent.classList.add("hidden");
+            notFound.classList.remove("hidden");
+            return;
+          }
 
-                // GALLERY
-                let galleryHTML = "";
-                project.gallery.forEach(img => {
-                  galleryHTML += `
-                    <div class="overflow-hidden rounded-xl cursor-pointer group" onclick="openLightbox('${img}')">
-                      <img src="${img}" 
-                           class="w-full h-48 object-cover transition duration-500 group-hover:scale-105 rounded-xl" />
-                    </div>
-                  `;
-                });
+          document.title = `${project.title} | Kunal Madhukar Mate`;
+          document.getElementById("type").textContent = project.type;
+          document.getElementById("title").textContent = project.title;
+          document.getElementById("summary").textContent = project.summary;
+          document.getElementById("banner").src = project.banner || "images/placeholder-project.svg";
+          document.getElementById("banner").alt = `${project.title} banner`;
 
-                //Architecture
-                let archHTML = ""
-                project.architecture.forEach(a => {
-                    archHTML += `
-                    <div class="glass p-6 text-center">
-                     <div class="glow glow-bottom-left"></div>
+          document.getElementById("problem").textContent = project.problem || project.description || "";
+          document.getElementById("whatItDoes").textContent = project.what_it_does || project.description || "";
 
-                        <p class="text-purple-400 font-semibold">${a.layer}</p>
-                        <p class="text-sm text-gray-400 mt-2">${a.technology}</p>
-                    </div>`
-                })
+          const tagsEl = document.getElementById("tags");
+          (project.tags || []).forEach((tag) => {
+            const span = document.createElement("span");
+            span.className = "px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300";
+            span.textContent = tag;
+            tagsEl.appendChild(span);
+          });
 
-                //Development Process
-                let processHTML = ""
-                project.development_process.forEach((p, index) => {
-                    processHTML += `
-                    <div class="glass p-6 text-center">
-                     <div class="glow glow-bottom-right"></div>
-                        <h3 class="text-purple-400 font-semibold">${index + 1}. ${p.step}</h3>
-                        <p class="text-gray-400 text-sm mt-2">${p.desc}</p>
-                    </div>`
-                })
+          const actionLinks = document.getElementById("actionLinks");
+          if (project.live_demo && project.live_demo !== "#") {
+            const a = document.createElement("a");
+            a.href = project.live_demo;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.className = "px-5 py-2.5 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-sm font-medium btn-interactive";
+            a.textContent = "Live Demo ↗";
+            actionLinks.appendChild(a);
+          }
 
+          if (project.github && project.github !== "#") {
+            const a = document.createElement("a");
+            a.href = project.github;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.className = "px-5 py-2.5 border border-white/15 bg-white/5 hover:bg-white/10 text-white rounded-xl text-sm font-medium btn-interactive";
+            a.textContent = "GitHub Repo ↗";
+            actionLinks.appendChild(a);
+          }
 
-                // Workflow
-                let workflowHTML = `<div class="glow glow-lg glow-top-left" ></div >
-                    <div class="glow glow-lg glow-bottom-right" ></div >
-<ul class='space-y-3 text-gray-400'>`
-                project.workflow.forEach(w => {
-                    workflowHTML += `<li>• ${w}</li>`
-                })
-                workflowHTML += "</ul>"
+          if (actionLinks.children.length === 0) {
+            actionLinks.classList.add("hidden");
+          }
 
-                document.getElementById("tech").innerHTML = techHTML
-                document.getElementById("features").innerHTML = featureHTML
-                document.getElementById("process").innerHTML = processHTML
-                document.getElementById("workflow").innerHTML = workflowHTML
-                document.getElementById("architecture").innerHTML = archHTML
-                document.getElementById("gallery").innerHTML = galleryHTML
-            })
+          const contributionEl = document.getElementById("contribution");
+          (project.my_contribution || []).forEach((item) => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            contributionEl.appendChild(li);
+          });
 
-            function openLightbox(src) {
-                    const lightbox = document.getElementById("lightbox");
-                    const img = document.getElementById("lightbox-img");
-                    const inner = document.getElementById("lightbox-inner");
+          const techEl = document.getElementById("tech");
+          (project.tech_stack || []).forEach((t) => {
+            const card = document.createElement("div");
+            card.className = "p-4 rounded-xl bg-white/5 border border-white/10 text-center interactive-card";
+            card.innerHTML = `<p class="text-purple-400 font-semibold text-sm">${t.technology}</p>
+              <p class="text-xs text-gray-400 mt-1.5">${t.layer}</p>`;
+            techEl.appendChild(card);
+          });
 
-                    img.src = src;
-                    lightbox.classList.remove("opacity-0", "pointer-events-none");
+          const archEl = document.getElementById("architecture");
+          (project.architecture || []).forEach((a) => {
+            const card = document.createElement("div");
+            card.className = "p-4 rounded-xl bg-white/5 border border-white/10 text-center interactive-card";
+            card.innerHTML = `<p class="text-purple-400 font-semibold text-sm">${a.layer}</p>
+              <p class="text-xs text-gray-300 mt-1.5">${a.technology}</p>`;
+            archEl.appendChild(card);
+          });
 
-                    // Reset then trigger bounce
-                    inner.classList.remove("lightbox-bounce");
-                    void inner.offsetWidth; // force reflow
-                    inner.classList.add("lightbox-bounce");
-                }
+          const featuresEl = document.getElementById("features");
+          (project.features || []).forEach((f) => {
+            const li = document.createElement("li");
+            li.textContent = f;
+            featuresEl.appendChild(li);
+          });
 
-                function closeLightbox() {
-                    const lightbox = document.getElementById("lightbox");
-                    lightbox.classList.add("opacity-0", "pointer-events-none");
-                }
+          const workflowEl = document.getElementById("workflow");
+          (project.workflow || []).forEach((w) => {
+            const li = document.createElement("li");
+            li.textContent = w;
+            workflowEl.appendChild(li);
+          });
 
-                // Close on backdrop click
-                document.getElementById("lightbox").addEventListener("click", function (e) {
-                    if (e.target === this) closeLightbox();
-                });
+          const processEl = document.getElementById("process");
+          (project.development_process || []).forEach((p, idx) => {
+            const card = document.createElement("div");
+            card.className = "p-4 rounded-xl bg-white/5 border border-white/10 interactive-card";
+            card.innerHTML = `<h3 class="text-purple-400 font-semibold text-sm">${idx + 1}. ${p.step}</h3>
+              <p class="text-gray-300 text-xs mt-2 leading-relaxed">${p.desc}</p>`;
+            processEl.appendChild(card);
+          });
 
-                // Close on Escape key
-                document.addEventListener("keydown", (e) => {
-                    if (e.key === "Escape") closeLightbox();
-                });
-
-    </script>
+          const galleryEl = document.getElementById("gallery");
+          const gallery = Array.isArray(project.gallery) ? project.gallery : [];
+          if (gallery.length > 0) {
+            gallery.forEach((imgSrc, idx) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "group overflow-hidden rounded-xl border border-white/10 bg-[#0b0d14] text-left interactive-card";
+              btn.setAttribute("aria-label", `View ${project.title} screenshot ${idx + 1}`);
+              btn.innerHTML = `<img src="${imgSrc}" alt="${project.title} screenshot ${idx + 1}" loading="lazy"
+                class="w-full h-64 object-contain p-2" />`;
+              btn.addEventListener("click", () => openLightbox(imgSrc, `${project.title} screenshot ${idx + 1}`));
+              galleryEl.appendChild(btn);
+            });
+          } else {
+            const placeholderCard = document.createElement("div");
+            placeholderCard.className = "sm:col-span-2 md:col-span-3 p-6 rounded-xl bg-white/5 border border-dashed border-white/20 flex flex-col sm:flex-row items-center gap-4";
+            placeholderCard.innerHTML = `
+              <img src="images/placeholder-project.svg" alt="Project preview placeholder" class="w-full sm:w-56 rounded-xl border border-white/10" />
+              <div class="space-y-1 text-center sm:text-left">
+                <p class="text-sm font-medium text-white">Project Screenshots Available on Request</p>
+                <p class="text-xs text-gray-400">Private client or production build — visual walkthrough available during discussion.</p>
+              </div>
+            `;
+            galleryEl.appendChild(placeholderCard);
+          }
+        })
+        .catch(() => {
+          projectContent.classList.add("hidden");
+          notFound.classList.remove("hidden");
+        });
+    })();
+  </script>
 </body>
 
 </html>

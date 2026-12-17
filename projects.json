@@ -1,17 +1,316 @@
 {
   "projects": [
     {
+      "id": "zibling",
+      "title": "Zibling — Multi-Vendor B2B/B2C E-Commerce Platform",
+      "type": "B2B / B2C Marketplace",
+      "banner": "/public/assets/aistudio/1797491443824_2_6ec7ea41.jpg",
+      "is_placeholder_banner": false,
+      "live_demo": "",
+      "github": "",
+      "tags": ["PHP / Laravel", "React / React Native", "MySQL / SQL Server"],
+      "summary": "Built and modernized a multi-vendor B2B/B2C marketplace ecosystem, transitioning from dual native Android apps (Customer & Partner) to a unified React Native (Expo) app backed by a Laravel 12 API and web admin dashboard.",
+      "problem": "Maintaining two separate native Android apps (Customer and Partner) created duplicated feature work and fragmented role-based workflows across retailers, vendors, and internal operations teams.",
+      "what_it_does": "Delivers a unified React Native (Expo) mobile marketplace and Laravel 12 web admin dashboard supporting OTP authentication, multi-document KYC onboarding, B2B MOQ/MOV cart validation, Razorpay/PhonePe/COD payments, vendor payout wallets, Delhivery shipment & E-Waybill tracking, Google Maps location picking, and Firebase push notifications.",
+      "my_contribution": [
+        "Transitioned dual native Android apps (Customer & Partner) into a unified React Native (Expo) application backed by a Laravel 12 REST API and web admin dashboard.",
+        "Implemented OTP authentication, multi-document KYC onboarding, and role-based workflows for Retailers, Vendors, and internal management teams.",
+        "Integrated Razorpay, PhonePe, and COD payments alongside B2B MOQ/MOV cart validation and vendor payout wallets.",
+        "Integrated Delhivery logistics for shipment creation, E-Waybill compliance, and real-time order tracking, plus Google Maps location picking and Firebase push notifications."
+      ],
+      "description": "Built and modernized a multi-vendor B2B/B2C marketplace ecosystem, transitioning from dual native Android apps (Customer & Partner) to a unified React Native (Expo) app backed by a Laravel 12 API and web admin dashboard.",
+      "architecture": [
+        {
+          "layer": "Mobile App",
+          "technology": "React Native (Expo)"
+        },
+        {
+          "layer": "Backend API & Admin",
+          "technology": "Laravel 12 REST API & Web Dashboard"
+        },
+        {
+          "layer": "Payments & Logistics",
+          "technology": "Razorpay, PhonePe, COD, Delhivery, Google Maps"
+        },
+        {
+          "layer": "Database & Messaging",
+          "technology": "MySQL & Firebase Push Notifications"
+        }
+      ],
+      "development_process": [
+        {
+          "step": "App Consolidation",
+          "desc": "Unified Customer and Partner mobile workflows into a single React Native (Expo) codebase."
+        },
+        {
+          "step": "Auth & KYC",
+          "desc": "Implemented OTP authentication, multi-document KYC onboarding, and role-based access."
+        },
+        {
+          "step": "Commerce & Payments",
+          "desc": "Built B2B MOQ/MOV cart validation, Razorpay/PhonePe/COD checkout, and vendor payout wallets."
+        },
+        {
+          "step": "Logistics & Alerts",
+          "desc": "Integrated Delhivery shipments, E-Waybill compliance, Google Maps location picking, and Firebase notifications."
+        }
+      ],
+      "workflow": [
+        "Retailer or Vendor signs in via OTP and completes multi-document KYC onboarding",
+        "Google Maps location picker captures delivery/store coordinates",
+        "Cart validates B2B MOQ/MOV rules and processes payment via Razorpay, PhonePe, or COD",
+        "Delhivery integration generates shipments, E-Waybill compliance records, and live tracking",
+        "Vendor payout wallets update and Firebase delivers real-time order notifications"
+      ],
+      "tech_stack": [
+        {
+          "technology": "React Native (Expo)",
+          "layer": "Cross-Platform Mobile App"
+        },
+        {
+          "technology": "Laravel 12",
+          "layer": "Backend REST API & Web Admin"
+        },
+        {
+          "technology": "Razorpay, PhonePe, COD",
+          "layer": "Payments & Vendor Payout Wallets"
+        },
+        {
+          "technology": "Delhivery, Google Maps, Firebase",
+          "layer": "Logistics, Location & Push Alerts"
+        }
+      ],
+      "features": [
+        "OTP authentication & multi-document KYC onboarding",
+        "Role-based workflows for Retailers, Vendors & internal teams",
+        "Razorpay, PhonePe & COD payments with B2B MOQ/MOV validation",
+        "Vendor payout wallets",
+        "Delhivery shipment creation, E-Waybill compliance & live tracking",
+        "Google Maps location picking & Firebase push notifications"
+      ],
+      "gallery": [
+        "/public/assets/aistudio/Screenshot_20261217-123157_NewZibling_4c5a01db.png",
+        "/public/assets/aistudio/Screenshot_20261217-123203_NewZibling_2_3948d7ba.jpg",
+        "/public/assets/aistudio/Screenshot_20261217-123215_NewZibling_4e63309c.png",
+        "/public/assets/aistudio/Screenshot_20261217-123240_NewZibling_dc787074.png",
+        "/public/assets/aistudio/Screenshot_20261217-123227_NewZibling_1ad1a76f.png",
+        "/public/assets/aistudio/Screenshot_20261217-123233_NewZibling_801896ae.png",
+        "/public/assets/aistudio/Screenshot_20261217-123248_NewZibling_3030060a.png",
+        "/public/assets/aistudio/Screenshot_20261217-123256_NewZibling_ea1a031f.png",
+        "/public/assets/aistudio/Screenshot_20261217-123303_NewZibling_4ae6455d.png",
+        "/public/assets/aistudio/IMG-20261217-WA0003_dfea46b1.jpg"
+      ],
+      "todo": [
+        "Live demo URL",
+        "GitHub repository URL"
+      ]
+    },
+    {
+      "id": "msm-daily-seva",
+      "title": "MSM Daily Seva — Attendance & Temple Management App",
+      "type": "Native Android & PHP Platform",
+      "banner": "images/placeholder-project.svg",
+      "is_placeholder_banner": true,
+      "live_demo": "",
+      "github": "",
+      "tags": ["Android / Java", "PHP / Laravel", "MySQL / SQL Server"],
+      "summary": "A full-stack attendance, digital ID, and community management platform built for Shri Siddhivinayak Mayureshwar Mandir Sansthan (MSM), featuring a native Android app, custom PHP REST API backed by SQL Server, admin web dashboards, and a responsive iOS web companion.",
+      "problem": "Shri Siddhivinayak Mayureshwar Mandir Sansthan (MSM) needed verifiable on-site attendance tracking, digital member IDs, bilingual English/Marathi accessibility, and resilient offline caching for temple members and administrators.",
+      "what_it_does": "Provides a native Android application (Java, MVVM) with MPIN login, encrypted offline caching, CameraX/ML Kit QR barcode scanning, and 500 m GPS geofenced venue validation alongside a custom PHP REST API on SQL Server, admin web dashboards, FCM notifications, events/donations, and an iOS web companion.",
+      "my_contribution": [
+        "Built a native Android app (Java, MVVM) with role-based access (Member/Admin), MPIN authentication, encrypted offline caching, and bilingual English/Marathi support.",
+        "Implemented QR and Geofenced Attendance Tracking using CameraX, ML Kit Barcode Scanning, and 500 m GPS venue validation with multi-check-in/out support.",
+        "Engineered a custom PHP REST API and admin web tools on SQL Server powering attendance analytics, FCM push notifications, events/donations, and a responsive iOS web companion."
+      ],
+      "description": "A full-stack attendance, digital ID, and community management platform built for Shri Siddhivinayak Mayureshwar Mandir Sansthan (MSM), featuring a native Android application, a custom PHP REST API backed by SQL Server, admin web dashboards, and a responsive iOS web companion.",
+      "architecture": [
+        {
+          "layer": "Android Client",
+          "technology": "Java, MVVM, CameraX, ML Kit"
+        },
+        {
+          "layer": "iOS Companion & Admin",
+          "technology": "Responsive Web Companion & Admin Dashboards"
+        },
+        {
+          "layer": "Backend API",
+          "technology": "Custom PHP REST API"
+        },
+        {
+          "layer": "Database & Alerts",
+          "technology": "SQL Server (MSSQL) & FCM Push"
+        }
+      ],
+      "development_process": [
+        {
+          "step": "Android MVVM App",
+          "desc": "Implemented Member/Admin roles, MPIN login, encrypted offline caching, and English/Marathi localization."
+        },
+        {
+          "step": "QR & Geofencing",
+          "desc": "Integrated CameraX, ML Kit barcode scanning, and 500 m GPS venue checks for multi-check-in/out."
+        },
+        {
+          "step": "PHP API & SQL Server",
+          "desc": "Engineered REST endpoints and admin analytics backed by SQL Server."
+        },
+        {
+          "step": "Web Companion & Push",
+          "desc": "Added events/donations modules, FCM push notifications, and a responsive iOS web companion."
+        }
+      ],
+      "workflow": [
+        "Member authenticates via MPIN in English or Marathi with encrypted offline caching",
+        "Android app scans venue QR via CameraX + ML Kit and validates 500 m GPS geofence",
+        "Multi-check-in/out records sync to the custom PHP REST API and SQL Server",
+        "Admins review attendance analytics, manage events/donations, and broadcast FCM alerts"
+      ],
+      "tech_stack": [
+        {
+          "technology": "Android (Java, MVVM)",
+          "layer": "Mobile Application"
+        },
+        {
+          "technology": "CameraX & ML Kit",
+          "layer": "QR Scanning & 500 m Geofencing"
+        },
+        {
+          "technology": "PHP REST API",
+          "layer": "Backend Services & Admin Tools"
+        },
+        {
+          "technology": "SQL Server & FCM",
+          "layer": "Database & Push Notifications"
+        }
+      ],
+      "features": [
+        "Member & Admin role-based access with MPIN auth",
+        "Encrypted offline caching & English/Marathi bilingual UI",
+        "CameraX + ML Kit QR scanning with 500 m GPS venue validation",
+        "Multi-check-in/out attendance analytics",
+        "Events, donations, FCM push notifications & iOS web companion"
+      ],
+      "gallery": [],
+      "todo": [
+        "Live demo URL",
+        "GitHub repository URL",
+        "Android app and admin dashboard screenshots"
+      ]
+    },
+    {
+      "id": "b2b-distributor",
+      "title": "B2B Distributor Mobile App & Admin Platform",
+      "type": "Wholesale Ordering & Admin SaaS",
+      "banner": "/public/assets/aistudio/IMG-20261217-WA0002_c2ea6d63.jpg",
+      "is_placeholder_banner": false,
+      "live_demo": "",
+      "github": "",
+      "tags": ["React / React Native", "PHP / Laravel", "MySQL / SQL Server"],
+      "summary": "Cross-platform mobile application (React Native & Expo) paired with a Laravel 12 backend and web admin panel to streamline wholesale ordering between distributors and retail shop owners.",
+      "problem": "Wholesale distributors and retail shop owners needed a faster, verified workflow for shop onboarding, stock visibility, order processing, and invoice tracking without manual phone/paper coordination.",
+      "what_it_does": "Provides a React Native (Expo) ordering app with GPS-verified shop registration, product browsing, cart, and order/invoice tracking, connected to a role-based Laravel 12 admin panel for shop approvals, stock management, invoicing, and real-time push alerts.",
+      "my_contribution": [
+        "Built a wholesale ordering mobile app (React Native & Expo) for shop owners with secure login, GPS-based registration, product browsing, cart, and order/invoice tracking.",
+        "Developed a role-based Laravel 12 web admin panel for shop approvals, product and stock management, order processing, and invoicing.",
+        "Implemented real-time order and broadcast alerts using Expo Push and Web Push notifications."
+      ],
+      "description": "Architected and built a cross-platform mobile application (React Native & Expo) paired with a Laravel 12 backend and web admin panel to streamline wholesale ordering between distributors and retail shop owners.",
+      "architecture": [
+        {
+          "layer": "Mobile Client",
+          "technology": "React Native & Expo"
+        },
+        {
+          "layer": "Backend & Admin",
+          "technology": "Laravel 12 API & Role-Based Web Panel"
+        },
+        {
+          "layer": "Notifications",
+          "technology": "Expo Push & Web Push"
+        },
+        {
+          "layer": "Database",
+          "technology": "MySQL"
+        }
+      ],
+      "development_process": [
+        {
+          "step": "Shop Owner Mobile App",
+          "desc": "Built secure login, GPS-based shop registration, product catalog, cart, and order tracking."
+        },
+        {
+          "step": "Admin Panel",
+          "desc": "Created role-based workflows for shop approvals, stock management, order processing, and invoicing."
+        },
+        {
+          "step": "Push Notifications",
+          "desc": "Added real-time order updates and broadcast alerts via Expo Push and Web Push."
+        }
+      ],
+      "workflow": [
+        "Retail shop owner registers with GPS coordinates and awaits admin approval",
+        "Approved shop browses wholesale catalog, checks stock, and places orders",
+        "Distributor admin processes order and generates invoices via Laravel 12 panel",
+        "Expo Push and Web Push deliver real-time order status and broadcast alerts"
+      ],
+      "tech_stack": [
+        {
+          "technology": "React Native & Expo",
+          "layer": "Mobile Ordering App"
+        },
+        {
+          "technology": "Laravel 12",
+          "layer": "Backend API & Admin Panel"
+        },
+        {
+          "technology": "Expo Push & Web Push",
+          "layer": "Real-Time Notifications"
+        },
+        {
+          "technology": "MySQL",
+          "layer": "Database"
+        }
+      ],
+      "features": [
+        "Secure login & GPS-based shop registration",
+        "Role-based admin panel for shop approvals & stock management",
+        "Wholesale cart, order processing & invoice tracking",
+        "Real-time Expo Push & Web Push order/broadcast alerts"
+      ],
+      "gallery": [
+        "/public/assets/aistudio/IMG-20261217-WA0005_a99008a6.jpg",
+        "/public/assets/aistudio/IMG-20261217-WA0008_6f47d5e9.jpg",
+        "/public/assets/aistudio/IMG-20261217-WA0009_9d30b92a.jpg",
+        "/public/assets/aistudio/IMG-20261217-WA0007_75cba43f.jpg",
+        "/public/assets/aistudio/IMG-20261217-WA0010_205c8387.jpg",
+        "/public/assets/aistudio/IMG-20261217-WA0011_08439e06.jpg",
+        "/public/assets/aistudio/IMG-20261217-WA0012_0abc6730.jpg",
+        "/public/assets/aistudio/IMG-20261217-WA0006_b58fe85f.jpg",
+        "/public/assets/aistudio/IMG-20261217-WA0004_95a6563c.jpg"
+      ],
+      "todo": [
+        "Live demo URL",
+        "GitHub repository URL"
+      ]
+    },
+    {
       "id": "xsize",
-      "title": "XSize (Excise Liquor Management System)",
-      "type": "SaaS Project",
+      "title": "XSize — Excise Liquor & Tenancy CRM",
+      "type": "Multi-Tenant SaaS CRM",
       "banner": "./images/xsizeDark.png",
-      "live_demo": "#",
-      "github": "#",
-
-      "summary": "Excise Liquor Management CRM for liquor shops, hotels and clubs to manage stock, purchase and sales with automated government excise reporting.",
-
-      "description": "XSize is a SaaS based liquor inventory and compliance management system designed for liquor retailers, hotels and clubs. The system manages stock movements including purchase entries, sales, transfers, and breakage handling while maintaining accurate pack-wise conversions. Complex calculations such as ML-to-bottle and bottle-to-case ensure precise inventory tracking. The system automatically generates excise reports required by government authorities, reducing manual effort and improving compliance accuracy.",
-
+      "is_placeholder_banner": false,
+      "live_demo": "",
+      "github": "",
+      "tags": ["PHP / Laravel", "MySQL / SQL Server"],
+      "summary": "Multi-tenant excise liquor CRM for liquor shops, hotels, and clubs to manage purchase, sales, inventory, and outlet operations with automated ML-to-bottle/case conversions and compliance reporting.",
+      "problem": "Liquor retailers, hotels, and clubs face error-prone pack-wise inventory math (ML-to-bottle and bottle-to-case conversions) and strict monthly government excise reporting requirements.",
+      "what_it_does": "Provides a multi-tenant CRM that tracks excise liquor purchases, sales, transfers, breakage, and outlet operations while automating ML-to-bottle/case conversions and government compliance reports.",
+      "my_contribution": [
+        "Built a multi-tenant CRM to manage excise liquor purchase, sales, inventory, and outlet operations, including automated ML-to-bottle/case conversions.",
+        "Implemented automated excise compliance reporting to reduce manual effort and improve accuracy for government filings.",
+        "Designed brand-wise inventory tracking and role-based access control on a Laravel + MySQL backend."
+      ],
+      "description": "XSize is a multi-tenant SaaS liquor inventory and compliance management CRM designed for liquor retailers, hotels, and clubs. The system manages stock movements including purchase entries, sales, transfers, outlet operations, and breakage handling while maintaining accurate pack-wise conversions (ML-to-bottle and bottle-to-case) and generating automated excise reports required for government filings.",
       "architecture": [
         {
           "layer": "Frontend",
@@ -23,56 +322,53 @@
         },
         {
           "layer": "Business Logic",
-          "technology": "Inventory Calculation Engine"
+          "technology": "ML-to-Bottle/Case Calculation Engine"
         },
         {
           "layer": "Database",
           "technology": "MySQL"
         }
       ],
-
       "development_process": [
         {
           "step": "Requirement Analysis",
-          "desc": "Collected excise rules, liquor shop workflow and government reporting requirements."
+          "desc": "Collected excise rules, multi-outlet workflows, and government reporting requirements."
         },
         {
           "step": "System Planning",
-          "desc": "Designed database schema, product structure and inventory calculation logic."
+          "desc": "Designed multi-tenant database schema, product structure, and pack-wise conversion logic."
         },
         {
           "step": "Development",
-          "desc": "Implemented Laravel modules for purchase, sales, stock management and reports."
+          "desc": "Implemented Laravel modules for purchase, sales, stock transfers, breakage, and reports."
         },
         {
           "step": "Testing",
-          "desc": "Validated ML conversion logic and verified excise report accuracy."
+          "desc": "Validated ML-to-bottle/case conversion math and verified excise report accuracy."
         },
         {
           "step": "Deployment",
-          "desc": "Deployed on secure cloud hosting with automated backups."
+          "desc": "Deployed on cloud hosting with automated backups and CI/CD."
         }
       ],
-
       "workflow": [
-        "Purchase entry recorded in system",
-        "Stock updated with ML to bottle conversion",
-        "Sales transactions reduce inventory automatically",
-        "Breakage or adjustments updated in stock ledger",
-        "Monthly excise reports generated automatically"
+        "Purchase entry recorded per outlet in the multi-tenant CRM",
+        "Stock updated automatically with ML-to-bottle and bottle-to-case conversions",
+        "Sales transactions, transfers, and breakage update the stock ledger in real time",
+        "Monthly government excise compliance reports generated automatically"
       ],
       "tech_stack": [
         {
-          "technology": "HTML, Bootstrap, JavaScript",
-          "layer": "Frontend UI"
-        },
-        {
           "technology": "Laravel",
-          "layer": "Backend"
+          "layer": "Multi-Tenant Backend"
         },
         {
           "technology": "MySQL",
-          "layer": "Database"
+          "layer": "Relational Database"
+        },
+        {
+          "technology": "HTML, Bootstrap, JavaScript",
+          "layer": "Frontend UI"
         },
         {
           "technology": "GitHub, CI/CD Pipeline, Plesk Obsidian",
@@ -80,17 +376,106 @@
         }
       ],
       "features": [
-        "ML to Bottle conversion engine",
-        "Bottle to Case stock calculations",
-        "Brand-wise inventory tracking",
-        "Excise compliance report generation",
+        "Multi-tenant outlet & tenancy management",
+        "Automated ML-to-bottle & bottle-to-case conversion engine",
+        "Brand-wise inventory & breakage tracking",
+        "Automated government excise compliance reporting",
         "Role-based user management"
       ],
-
       "gallery": [
         "./images/xsize4.png",
         "./images/xsize2.png",
         "./images/xsize3.png"
+      ],
+      "todo": [
+        "Live demo URL",
+        "GitHub repository URL"
+      ]
+    },
+    {
+      "id": "pet-tracker",
+      "title": "Pet-Tracker — Mobile Application",
+      "type": "Serverless Mobile & AWS App",
+      "banner": "images/placeholder-project.svg",
+      "is_placeholder_banner": true,
+      "live_demo": "",
+      "github": "",
+      "tags": ["React / React Native", "AWS"],
+      "summary": "React Native pet-tracking mobile application powered by a serverless AWS backend (Lambda, S3, Amplify) for automated data processing workflows and secure photo storage.",
+      "problem": "Pet tracking and adoption workflows required scalable data processing and reliable photo storage without provisioning or maintaining always-on backend servers.",
+      "what_it_does": "Combines a React Native mobile client with serverless AWS Lambda processing workflows, AWS Amplify integration, and secure Amazon S3 storage for pet records and photos.",
+      "my_contribution": [
+        "Developed a React Native pet-tracking mobile app integrated with a serverless AWS backend.",
+        "Built and deployed serverless AWS Lambda functions to automate data processing workflows for the Pet Partner / Pet-Tracker mobile application.",
+        "Configured Amazon S3 and AWS Amplify for secure storage and retrieval of application data and pet photos following AWS best practices."
+      ],
+      "description": "Developed a React Native pet-tracking mobile app with a serverless AWS backend (Lambda, S3, Amplify) for data processing and photo storage during cloud workflows work with Magic Bus India Foundation.",
+      "architecture": [
+        {
+          "layer": "Mobile App",
+          "technology": "React Native"
+        },
+        {
+          "layer": "Cloud Integration",
+          "technology": "AWS Amplify"
+        },
+        {
+          "layer": "Serverless Compute",
+          "technology": "AWS Lambda"
+        },
+        {
+          "layer": "Object Storage",
+          "technology": "Amazon S3"
+        }
+      ],
+      "development_process": [
+        {
+          "step": "Mobile Client",
+          "desc": "Built React Native pet-tracking screens and photo upload workflows."
+        },
+        {
+          "step": "Serverless Workflows",
+          "desc": "Created AWS Lambda functions to automate backend data processing."
+        },
+        {
+          "step": "Storage & Security",
+          "desc": "Configured Amazon S3 buckets and Amplify rules following AWS best practices."
+        }
+      ],
+      "workflow": [
+        "User captures pet tracking details and photos in React Native app",
+        "AWS Amplify routes requests to serverless AWS Lambda functions",
+        "Lambda processes tracking workflows and stores photos securely in Amazon S3"
+      ],
+      "tech_stack": [
+        {
+          "technology": "React Native",
+          "layer": "Mobile Frontend"
+        },
+        {
+          "technology": "AWS Lambda",
+          "layer": "Serverless Data Processing"
+        },
+        {
+          "technology": "Amazon S3",
+          "layer": "Secure Photo & Asset Storage"
+        },
+        {
+          "technology": "AWS Amplify",
+          "layer": "Cloud Backend Integration"
+        }
+      ],
+      "features": [
+        "Cross-platform React Native pet-tracking app",
+        "Serverless AWS Lambda data processing workflows",
+        "Secure pet photo storage on Amazon S3",
+        "AWS Amplify cloud integration"
+      ],
+      "gallery": [],
+      "todo": [
+        "Live demo URL",
+        "GitHub repository URL",
+        "Mobile app screenshots"
       ]
     },
     {
@@ -98,13 +483,19 @@
       "title": "Mystic Villa (Hotel Management System)",
       "type": "Hospitality Management Platform",
       "banner": "./images/mysticVillas.png",
+      "is_placeholder_banner": false,
       "live_demo": "https://mysticvillas.in/",
-      "github": "#",
-
-      "summary": "Hotel management platform for handling room bookings, guest management, billing and operational reports for resorts and boutique hotels.",
-
+      "github": "",
+      "tags": ["PHP / Laravel", "MySQL / SQL Server"],
+      "summary": "Hotel management platform for handling room bookings, guest management, billing, and operational reports for resorts and boutique hotels.",
+      "problem": "Resorts and boutique hotels needed centralized visibility into room availability, booking conflict prevention, guest check-in/out status, and billing records.",
+      "what_it_does": "Streamlines room reservations, guest check-in and check-out workflows, billing/invoice generation, and financial reporting for resort administrators.",
+      "my_contribution": [
+        "Built Laravel backend modules for room availability tracking, reservation management, guest check-in/out, and billing.",
+        "Implemented booking conflict validation and financial reporting dashboards on MySQL.",
+        "Deployed and maintained the platform on a VPS server with Plesk Obsidian and CI/CD."
+      ],
       "description": "Mystic Villa is a hotel management system developed to streamline hotel operations including room reservations, guest check-in and check-out, billing, and service management. The system centralizes hotel data and allows administrators to monitor bookings, manage rooms, and generate financial reports. It simplifies front desk operations while providing real-time visibility of room availability and guest information.",
-
       "architecture": [
         {
           "layer": "Frontend",
@@ -123,7 +514,6 @@
           "technology": "MySQL"
         }
       ],
-
       "development_process": [
         {
           "step": "Requirement Analysis",
@@ -146,7 +536,6 @@
           "desc": "Deployed system on VPS server with secure access and daily backups."
         }
       ],
-
       "workflow": [
         "Guest searches available rooms",
         "Reservation created in system",
@@ -154,7 +543,6 @@
         "Billing generated based on stay duration",
         "Guest checkout updates room availability"
       ],
-
       "tech_stack": [
         {
           "technology": "HTML, Bootstrap, JavaScript",
@@ -173,7 +561,6 @@
           "layer": "Hosting & Deployment"
         }
       ],
-
       "features": [
         "Room availability tracking",
         "Online reservation management",
@@ -181,8 +568,14 @@
         "Billing and invoice generation",
         "Admin dashboard for hotel operations"
       ],
-
-      "gallery": ["images/mv (1).png", "images/mv (4).png", "images/mv (3).png"]
+      "gallery": [
+        "images/mv (1).png",
+        "images/mv (4).png",
+        "images/mv (3).png"
+      ],
+      "todo": [
+        "GitHub repository URL"
+      ]
     }
   ]
 }

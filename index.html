@@ -2,718 +2,769 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Kunal Madhukar Mate | Laravel Backend Specialist & AWS Cloud Developer</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <link rel="stylesheet" href="style.css">
-
+  <meta charset="UTF-8">
+  <title>Kunal Madhukar Mate | Full Stack Developer (PHP/Laravel, MySQL, AWS, React &amp; React Native)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Portfolio of Kunal Madhukar Mate, Full Stack Developer with 3 years' experience specializing in PHP/Laravel, MySQL, AWS, React, and React Native.">
+  <meta property="og:title" content="Kunal Madhukar Mate | Full Stack Developer">
+  <meta property="og:description"
+    content="Full Stack Developer with 3 years' experience in PHP/Laravel, MySQL, AWS, React, and React Native.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="output.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="text-white">
+<body class="text-white antialiased">
+  <a href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-purple-600 focus:text-white focus:text-sm">
+    Skip to main content
+  </a>
 
-    <!-- NAVBAR -->
+  <!-- NAVBAR -->
+  <header class="fixed top-4 left-0 w-full z-50 px-4">
+    <div
+      class="max-w-5xl mx-auto hidden md:flex justify-between items-center bg-[#141519]/80 backdrop-blur-md border border-white/10 rounded-2xl px-6 py-3">
+      <nav aria-label="Primary navigation" class="flex gap-7 text-sm text-gray-300">
+        <a href="#profile" class="hover:text-white transition">Profile</a>
+        <a href="#experience" class="hover:text-white transition">Experience</a>
+        <a href="#skills" class="hover:text-white transition">Skills</a>
+        <a href="#projects" class="hover:text-white transition">Projects</a>
+        <a href="#services" class="hover:text-white transition">Services</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
 
+      <a href="/public/assets/aistudio/Resume.docx__1__79b02bbc.pdf" download="Kunal_Madhukar_Mate_Resume.pdf"
+        class="text-sm text-center px-4 py-2 rounded-xl border border-purple-500 text-purple-400 hover:bg-purple-600 hover:text-white btn-interactive">
+        Download Resume
+      </a>
+    </div>
 
-    <header class="fixed top-4 left-0 w-full z-50 px-4">
-        <div
-            class="max-w-5xl mx-auto hidden md:flex justify-between items-center bg-[#141519]/80 backdrop-blur-md border border-white/10 rounded-2xl px-6 py-3">
-            <nav class="flex gap-8 text-sm text-gray-300">
-                <a href="#profile" class="hover:text-white transition">Profile</a>
-                <a href="#experience" class="hover:text-white transition">Experience</a>
-                <a href="#skills" class="hover:text-white transition">Skills</a>
-                <a href="#projects" class="hover:text-white transition">Projects</a>
-                <a href="#contact" class="hover:text-white transition">Contact</a>
-            </nav>
+    <!-- Mobile burger button -->
+    <div class="md:hidden flex justify-end">
+      <button id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu"
+        aria-label="Toggle navigation menu"
+        class="flex flex-col gap-1.5 bg-[#141519]/90 backdrop-blur-md border border-white/10 rounded-xl p-2.5">
+        <span class="w-5 h-[2px] bg-white transition-all"></span>
+        <span class="w-5 h-[2px] bg-white transition-all"></span>
+        <span class="w-5 h-[2px] bg-white transition-all"></span>
+      </button>
+    </div>
 
-            <a href="images/Resume-Kunal.pdf" download
-                class="text-sm text-center px-4 py-2 rounded-xl border border-purple-500 text-purple-400">
-                Download Resume
-            </a>
+    <!-- Mobile Menu dropdown -->
+    <nav id="mobileMenu" aria-label="Mobile navigation"
+      class="hidden md:hidden max-w-5xl mx-auto mt-3 bg-[#141519]/95 backdrop-blur-md border border-white/10 rounded-2xl p-6 flex-col gap-4 text-gray-300 text-sm">
+      <a href="#profile" class="hover:text-white">Profile</a>
+      <a href="#experience" class="hover:text-white">Experience</a>
+      <a href="#skills" class="hover:text-white">Skills</a>
+      <a href="#projects" class="hover:text-white">Projects</a>
+      <a href="#services" class="hover:text-white">Services</a>
+      <a href="#contact" class="hover:text-white">Contact</a>
+      <a href="/public/assets/aistudio/Resume.docx__1__79b02bbc.pdf" download="Kunal_Madhukar_Mate_Resume.pdf"
+        class="mt-2 text-center px-4 py-2 rounded-xl border border-purple-500 text-purple-400 hover:bg-purple-600 hover:text-white btn-interactive">
+        Download Resume
+      </a>
+    </nav>
+  </header>
+
+  <!-- MAIN CENTERED CONTAINER (OLD DESKTOP 2-COLUMN VIEW) -->
+  <main id="main-content" class="max-w-4xl mx-auto pt-20 md:pt-28 px-4 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+
+    <!-- LEFT COLUMN -->
+    <aside class="md:col-span-4 space-y-6">
+      <!-- Profile Image Card -->
+      <div id="photo-card" class="glass p-2 gradient-border flex justify-center items-center w-fit md:w-full mx-auto md:mx-0">
+        <img src="images/fullimage1.jpeg" alt="Portrait of Kunal Madhukar Mate"
+          class="w-48 sm:w-60 h-auto rounded-2xl object-cover border border-white/10 shadow-xl mx-auto">
+      </div>
+
+      <!-- Contact -->
+      <section id="contact-info" class="glass p-6 interactive-card w-full">
+        <div class="glow glow-sm glow-bottom-left"></div>
+        <h2 class="text-lg font-semibold mb-2 relative z-10">Contact</h2>
+        <div class="underline-bar mb-6 relative z-10"></div>
+
+        <dl class="space-y-5 text-sm text-gray-400 relative z-10">
+          <div>
+            <dt class="text-sm font-medium text-purple-400">Phone</dt>
+            <dd>
+              <a href="tel:+918857052882" class="text-sm text-gray-300 hover:text-purple-400 transition">
+                +91-8857052882
+              </a>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-sm font-medium text-purple-400">Email</dt>
+            <dd>
+              <a href="mailto:kunalm.mate@gmail.com"
+                class="text-sm text-gray-300 hover:text-purple-400 transition break-all">
+                kunalm.mate@gmail.com
+              </a>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-sm font-medium text-purple-400">Location</dt>
+            <dd class="text-sm text-gray-300">Kalyan, India</dd>
+          </div>
+
+          <div>
+            <dt class="text-sm font-medium text-purple-400">Portfolio</dt>
+            <dd>
+              <a href="https://kunalmate.dev" target="_blank" rel="noopener noreferrer"
+                class="text-sm text-gray-300 hover:text-purple-400 transition">
+                kunalmate.dev
+              </a>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-sm font-medium text-purple-400">GitHub</dt>
+            <dd>
+              <a href="https://github.com/Kunal-Mate" target="_blank" rel="noopener noreferrer"
+                class="text-sm text-gray-300 hover:text-purple-400 transition">
+                github.com/Kunal-Mate
+              </a>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-sm font-medium text-purple-400">LinkedIn</dt>
+            <dd>
+              <a href="https://linkedin.com/in/kunal-mate-27nov99" target="_blank" rel="noopener noreferrer"
+                class="text-sm text-gray-300 hover:text-purple-400 transition break-all">
+                linkedin.com/in/kunal-mate-27nov99
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Education -->
+      <section id="education-card" class="glass p-6 interactive-card w-full">
+        <div class="glow glow-sm glow-top-left"></div>
+        <div class="glow glow-sm glow-bottom-right"></div>
+        <h2 class="text-lg font-semibold mb-2 relative z-10">Education</h2>
+        <div class="underline-bar mb-6 relative z-10"></div>
+
+        <div class="space-y-6 text-sm relative z-10">
+          <div>
+            <p class="text-xs text-purple-400">2024</p>
+            <h3 class="text-white font-medium">MS / M.Sc (Science) | IT (Cloud Computing)</h3>
+            <p class="text-gray-400 text-xs mt-1">Mumbai University • CGPA: 8.5/10</p>
+          </div>
+
+          <div>
+            <p class="text-xs text-purple-400">2020</p>
+            <h3 class="text-white font-medium">B.Sc (Science) | Computer Science &amp; Technology</h3>
+            <p class="text-gray-400 text-xs mt-1">Mumbai University • CGPA: 8.8/10</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Languages -->
+      <section id="languages-card" class="glass p-6 interactive-card w-full">
+        <h2 class="text-lg font-semibold mb-2">Languages</h2>
+        <div class="underline-bar mb-6"></div>
+
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+            <div>
+              <p class="text-white font-medium text-sm">Marathi</p>
+              <p class="text-xs text-gray-400">Native</p>
+            </div>
+            <div class="flex gap-1" aria-label="5 out of 5 proficiency">
+              <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+              <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+              <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+              <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+              <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+            <div>
+              <p class="text-white font-medium text-sm">Hindi</p>
+              <p class="text-xs text-gray-400">Fluent</p>
+            </div>
+            <div class="flex gap-1" aria-label="4 out of 5 proficiency">
+              <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+              <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+              <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+              <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+              <span class="w-2 h-2 bg-gray-600 rounded-full"></span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+            <div>
+              <p class="text-white font-medium text-sm">English</p>
+              <p class="text-xs text-gray-400">Intermediate</p>
+            </div>
+            <div class="flex gap-1" aria-label="3 out of 5 proficiency">
+              <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+              <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+              <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+              <span class="w-2 h-2 bg-gray-600 rounded-full"></span>
+              <span class="w-2 h-2 bg-gray-600 rounded-full"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certifications -->
+      <section id="certifications-card" class="glass p-6 interactive-card w-full">
+        <div class="glow glow-sm glow-top-right"></div>
+        <h2 class="text-lg font-semibold mb-2 relative z-10">Certifications</h2>
+        <div class="underline-bar mb-6 relative z-10"></div>
+
+        <div class="space-y-4 text-sm text-gray-400 relative z-10">
+          <div>
+            <p class="text-white font-medium">AWS Certified Cloud Practitioner</p>
+            <p class="text-xs text-purple-400">Amazon Web Services • 07-2023</p>
+          </div>
+          <div>
+            <p class="text-white font-medium">Internship Accomplishment Certificate</p>
+            <p class="text-xs text-gray-400">KlouD InnoVisionZ • 2021</p>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- RIGHT COLUMN -->
+    <div class="md:col-span-8 space-y-5">
+
+      <!-- Profile Hero -->
+      <section id="profile" class="p-3 text-center md:text-left space-y-4">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white">
+            Kunal Madhukar Mate
+          </h1>
+          <p class="text-gray-400 text-base md:text-lg font-light mt-2">
+            Full Stack Developer • 3 Years' Experience
+          </p>
+          <p class="text-purple-400 text-sm font-medium mt-1">
+            PHP/Laravel, MySQL &amp; AWS • React &amp; React Native
+          </p>
         </div>
 
-        <!-- Mobile — only burger button, no full-width background -->
-        <div class="md:hidden flex justify-end">
-            <button id="menuToggle"
-                class="flex flex-col gap-1.5 bg-[#141519]/90 backdrop-blur-md border border-white/10 rounded-xl p-2.5">
-                <span class="w-5 h-[2px] bg-white transition-all"></span>
-                <span class="w-5 h-[2px] bg-white transition-all"></span>
-                <span class="w-5 h-[2px] bg-white transition-all"></span>
+        <div class="underline-bar mx-auto md:mx-0"></div>
+
+        <div>
+          <h2 class="text-white text-lg font-medium mb-2">Professional Profile</h2>
+          <p class="text-gray-300 text-sm leading-relaxed font-light">
+            Full Stack Developer with 3 years' experience building scalable <strong class="text-white font-medium">PHP/Laravel</strong>
+            RESTful APIs, <strong class="text-white font-medium">MySQL</strong> database architectures, and
+            <strong class="text-white font-medium">AWS</strong> cloud infrastructure (EC2, S3, RDS, Lambda, CloudFormation),
+            alongside responsive <strong class="text-white font-medium">React</strong> and cross-platform
+            <strong class="text-white font-medium">React Native</strong> mobile applications.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap justify-center md:justify-start gap-3 pt-1">
+          <a href="#projects"
+            class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs sm:text-sm font-medium btn-interactive">
+            Explore Projects
+          </a>
+          <a href="/public/assets/aistudio/Resume.docx__1__79b02bbc.pdf" download="Kunal_Madhukar_Mate_Resume.pdf"
+            class="px-4 py-2 rounded-xl border border-purple-500/70 text-purple-300 hover:bg-purple-600 hover:text-white text-xs sm:text-sm font-medium btn-interactive">
+            Download Resume (PDF)
+          </a>
+        </div>
+
+        <!-- Hero Request Flow SVG + CSS Animation -->
+        <div class="glass p-4 mt-3">
+          <div class="glow glow-sm glow-top-right"></div>
+          <div class="flex items-center justify-between text-[11px] text-gray-400 mb-2 relative z-10">
+            <span class="font-medium text-gray-200">Request Architecture Flow</span>
+            <span>Mobile App → Laravel API → AWS &amp; MySQL</span>
+          </div>
+
+          <svg viewBox="0 0 460 210" class="w-full h-auto relative z-10" role="img"
+            aria-label="Diagram showing a request travelling from Mobile App to Laravel API, then to AWS Cloud and MySQL Database">
+            <defs>
+              <linearGradient id="nodeBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a855f7" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.4" />
+              </linearGradient>
+            </defs>
+
+            <path d="M 96 105 L 184 105" stroke="#334155" stroke-width="2" />
+            <path d="M 96 105 L 184 105" stroke="#a855f7" stroke-width="2" class="arch-flow-line" />
+
+            <path d="M 272 95 C 308 95, 315 58, 350 58" fill="none" stroke="#334155" stroke-width="2" />
+            <path d="M 272 95 C 308 95, 315 58, 350 58" fill="none" stroke="#38bdf8" stroke-width="2"
+              class="arch-flow-line" />
+
+            <path d="M 272 115 C 308 115, 315 152, 350 152" fill="none" stroke="#334155" stroke-width="2" />
+            <path d="M 272 115 C 308 115, 315 152, 350 152" fill="none" stroke="#22c55e" stroke-width="2"
+              class="arch-flow-line" />
+
+            <g class="arch-node-mobile">
+              <rect x="12" y="68" width="86" height="74" rx="12" fill="#151823" stroke="url(#nodeBorder)"
+                stroke-width="1.5" />
+              <rect x="44" y="80" width="22" height="32" rx="4" fill="#1e2233" stroke="#c084fc" stroke-width="1.5" />
+              <circle cx="55" cy="107" r="1.8" fill="#c084fc" />
+              <text x="55" y="127" text-anchor="middle" fill="#f3f4f6" font-size="10.5" font-weight="600">Mobile
+                App</text>
+              <text x="55" y="138" text-anchor="middle" fill="#9ca3af" font-size="8.5">React Native</text>
+            </g>
+
+            <g class="arch-node-laravel">
+              <rect x="184" y="66" width="90" height="78" rx="12" fill="#151823" stroke="url(#nodeBorder)"
+                stroke-width="1.5" />
+              <text x="229" y="96" text-anchor="middle" fill="#f43f5e" font-size="11" font-weight="700">REST API</text>
+              <text x="229" y="114" text-anchor="middle" fill="#f3f4f6" font-size="10.5" font-weight="600">Laravel
+                PHP</text>
+              <text x="229" y="128" text-anchor="middle" fill="#9ca3af" font-size="8.5">Auth &amp; Redis</text>
+            </g>
+
+            <g class="arch-node-aws">
+              <rect x="350" y="20" width="98" height="74" rx="12" fill="#151823" stroke="url(#nodeBorder)"
+                stroke-width="1.5" />
+              <text x="399" y="48" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">AWS Cloud</text>
+              <text x="399" y="64" text-anchor="middle" fill="#f3f4f6" font-size="9.5" font-weight="500">EC2 • S3</text>
+              <text x="399" y="78" text-anchor="middle" fill="#9ca3af" font-size="8.5">Lambda • RDS</text>
+            </g>
+
+            <g class="arch-node-mysql">
+              <rect x="350" y="116" width="98" height="74" rx="12" fill="#151823" stroke="url(#nodeBorder)"
+                stroke-width="1.5" />
+              <text x="399" y="144" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="700">MySQL</text>
+              <text x="399" y="160" text-anchor="middle" fill="#f3f4f6" font-size="9.5" font-weight="500">ORM &amp;
+                Indexes</text>
+              <text x="399" y="174" text-anchor="middle" fill="#9ca3af" font-size="8.5">MSSQL / Redis</text>
+            </g>
+
+            <g class="arch-packet-1">
+              <circle cx="55" cy="105" r="5" fill="#c084fc" />
+              <circle cx="55" cy="105" r="9" fill="#c084fc" fill-opacity="0.22" />
+            </g>
+            <g class="arch-packet-2">
+              <circle cx="55" cy="105" r="4.5" fill="#4ade80" />
+              <circle cx="55" cy="105" r="8.5" fill="#4ade80" fill-opacity="0.22" />
+            </g>
+
+            <text x="140" y="96" text-anchor="middle" fill="#9ca3af" font-size="8.5">HTTPS JSON</text>
+            <text x="308" y="64" text-anchor="middle" fill="#7dd3fc" font-size="8">S3 / Lambda</text>
+            <text x="308" y="150" text-anchor="middle" fill="#86efac" font-size="8">SQL Query</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience" class="glass p-6">
+        <div class="glow glow-top-right"></div>
+        <div class="glow glow-bottom-left"></div>
+
+        <h2 class="text-lg font-semibold mb-2 tracking-tight relative z-10">Experience</h2>
+        <div class="underline-bar mb-6 relative z-10"></div>
+
+        <div class="space-y-9 text-sm text-gray-300 font-light relative z-10">
+          <!-- Job 1 -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <span class="text-xs bg-white/10 border border-white/10 px-2.5 py-1 rounded-md w-fit text-white">
+                Nov 2023 – Present
+              </span>
+              <p class="text-xs text-purple-300 font-medium">Lazy Tech Infotech Solution</p>
+            </div>
+            <div class="md:col-span-8">
+              <h3 class="text-white font-medium">Full Stack Developer</h3>
+              <p class="text-xs text-gray-400 mt-0.5">Full-Time • Onsite</p>
+              <ul class="list-disc pl-4 mt-3 space-y-1.5 text-xs leading-relaxed text-gray-300">
+                <li>Developed and maintained PHP/Laravel RESTful APIs handling 10K+ daily requests, reducing average
+                  response time by 35% through Eloquent ORM optimization and Redis caching.</li>
+                <li>Designed and deployed scalable AWS infrastructure (EC2, S3, RDS, Lambda) using CloudFormation for
+                  infrastructure as code.</li>
+                <li>Built responsive React and React Native frontends consuming Laravel and Node.js APIs, improving task
+                  completion rate by 40% in user testing.</li>
+                <li>Migrated legacy PHP applications to serverless architectures on Azure Functions and AWS Lambda,
+                  decreasing infrastructure maintenance effort by 60% while supporting 5K+ monthly active users.</li>
+                <li>Led Agile development of React Native mobile applications with native Java/XML integration,
+                  delivering three cross-platform solutions that increased client engagement by 55%.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Job 2 -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <span class="text-xs bg-white/10 border border-white/10 px-2.5 py-1 rounded-md w-fit text-white">
+                Jun 2023 – Nov 2023
+              </span>
+              <p class="text-xs text-purple-300 font-medium">Magic Bus India Foundation</p>
+            </div>
+            <div class="md:col-span-8">
+              <h3 class="text-white font-medium">Cloud Trainee</h3>
+              <p class="text-xs text-gray-400 mt-0.5">Full-Time • Onsite</p>
+              <ul class="list-disc pl-4 mt-3 space-y-1.5 text-xs leading-relaxed text-gray-300">
+                <li>Built and deployed serverless AWS Lambda functions to automate data processing workflows for the
+                  "Pet Partner" mobile application.</li>
+                <li>Configured Amazon S3 for secure storage and retrieval of application data following AWS best
+                  practices.</li>
+                <li>Contributed to architecture and optimization of cloud-based solutions and gained hands-on proficiency
+                  in EC2, S3, RDS, Lambda, and CloudFormation.</li>
+                <li>Applied Agile, CI/CD, RESTful API, MVC, and Git version control practices in a collaborative
+                  environment.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Job 3 -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <span class="text-xs bg-white/10 border border-white/10 px-2.5 py-1 rounded-md w-fit text-white">
+                Nov 2020 – Mar 2021
+              </span>
+              <p class="text-xs text-purple-300 font-medium">KlouD InnoVisionZ</p>
+            </div>
+            <div class="md:col-span-8">
+              <h3 class="text-white font-medium">Junior Full Stack Developer</h3>
+              <p class="text-xs text-gray-400 mt-0.5">Full-Time • Remote</p>
+              <ul class="list-disc pl-4 mt-3 space-y-1.5 text-xs leading-relaxed text-gray-300">
+                <li>Engineered full-stack features for scalable web applications using the Laravel MVC framework and
+                  MySQL.</li>
+                <li>Contributed to relational database schema design and optimized data storage and retrieval processes.
+                </li>
+                <li>Managed client CRM database and collaborated with senior developers to apply industry coding best
+                  practices, improving reliability and maintainability.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Internship -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
+            <div class="md:col-span-4 flex flex-col gap-2">
+              <span class="text-xs bg-white/10 border border-white/10 px-2.5 py-1 rounded-md w-fit text-white">
+                2021
+              </span>
+              <p class="text-xs text-purple-300 font-medium">KlouD InnoVisionZ</p>
+            </div>
+            <div class="md:col-span-8">
+              <h3 class="text-white font-medium">CRM &amp; Maintenance Intern (MPowerminds Website)</h3>
+              <ul class="list-disc pl-4 mt-2.5 space-y-1.5 text-xs leading-relaxed text-gray-300">
+                <li>Managed database and contributed to optimization and maintenance of a client CRM and website.</li>
+                <li>Performed data migration, sorting, and filtering tasks and learned Laravel framework intricacies.</li>
+                <li>Collaborated with team members to test and validate website functionality and provide feedback to
+                  management.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Skills Grouped by Category -->
+      <section id="skills" class="glass p-6">
+        <div class="glow glow-top-left"></div>
+        <div class="glow glow-bottom-right"></div>
+        <h2 class="text-lg font-semibold mb-2 tracking-tight relative z-10">Skills</h2>
+        <div class="underline-bar mb-6 relative z-10"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 relative z-10">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Frameworks</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/20 border border-purple-500/35 text-white">Laravel</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Node.js</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">React</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">React-Native</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Databases</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/20 border border-purple-500/35 text-white">MySQL</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">MSSQL / SSMS</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Redis</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card sm:col-span-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Cloud &amp; DevOps</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/20 border border-purple-500/35 text-white">AWS (EC2, S3,
+                RDS, Lambda, CloudFormation, Amplify)</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Azure</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Docker</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">CI/CD (GitHub
+                Actions)</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Serverless
+                Architecture</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Microservices</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Languages</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/20 border border-purple-500/35 text-white">PHP</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">HTML</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">CSS</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">jQuery</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Python</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Java</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">XML</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Tools &amp; IDEs</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Git</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">GitHub</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Postman</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">PHPUnit</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Composer</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Android Studio</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">VS Code</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">XAMPP</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card sm:col-span-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-300 mb-3">Practices</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">RESTful API
+                Design</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">MVC</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Unit Testing</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Git Workflows</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-200">Linux</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Works with Filter -->
+      <section id="projects" class="glass p-6">
+        <div class="glow glow-top-left"></div>
+        <div class="glow glow-bottom-right"></div>
+
+        <div class="flex flex-wrap items-end justify-between gap-2 relative z-10">
+          <div>
+            <h2 class="text-lg font-semibold mb-2 tracking-tight">Selected Works</h2>
+            <div class="underline-bar"></div>
+          </div>
+          <p id="projectCount" class="text-xs text-gray-400" aria-live="polite"></p>
+        </div>
+
+        <div id="projectFilters" role="group" aria-label="Filter projects by technology"
+          class="flex flex-wrap gap-2 mt-5 mb-6 relative z-10">
+          <button type="button" data-filter="All" aria-pressed="true"
+            class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
+            All
+          </button>
+          <button type="button" data-filter="PHP / Laravel" aria-pressed="false"
+            class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
+            PHP / Laravel
+          </button>
+          <button type="button" data-filter="React / React Native" aria-pressed="false"
+            class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
+            React / React Native
+          </button>
+          <button type="button" data-filter="AWS" aria-pressed="false"
+            class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
+            AWS
+          </button>
+          <button type="button" data-filter="MySQL / SQL Server" aria-pressed="false"
+            class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
+            MySQL / SQL Server
+          </button>
+          <button type="button" data-filter="Android / Java" aria-pressed="false"
+            class="filter-chip px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-medium text-gray-200">
+            Android / Java
+          </button>
+        </div>
+
+        <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 relative z-10"></div>
+        <p id="projectsError" class="hidden text-sm text-red-300 mt-4 relative z-10">Unable to load projects right now.
+        </p>
+      </section>
+
+      <!-- Freelance Services & Why Hire Me -->
+      <section id="services" class="space-y-5">
+        <div class="glass p-6">
+          <div class="glow glow-top-right"></div>
+          <h2 class="text-lg font-semibold mb-2 relative z-10">Freelance Services</h2>
+          <div class="underline-bar mb-5 relative z-10"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 relative z-10">
+            <article class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
+              <h3 class="text-sm font-semibold text-white">PHP / Laravel APIs &amp; CRMs</h3>
+              <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+                Multi-tenant CRMs, RESTful APIs, role-based access, Razorpay/PhonePe/Delhivery integrations, and
+                MySQL/Redis tuning.
+              </p>
+            </article>
+            <article class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
+              <h3 class="text-sm font-semibold text-white">React &amp; React Native</h3>
+              <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+                Cross-platform Expo mobile apps and React admin dashboards with OTP/KYC flows, maps, and push
+                notifications.
+              </p>
+            </article>
+            <article class="p-4 rounded-xl bg-white/5 border border-white/10 interactive-card">
+              <h3 class="text-sm font-semibold text-white">AWS Cloud &amp; Serverless</h3>
+              <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+                EC2, S3, RDS, Lambda, CloudFormation IaC, CI/CD pipelines, and legacy PHP migrations to serverless.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="glass p-6">
+          <div class="glow glow-bottom-left"></div>
+          <h2 class="text-lg font-semibold mb-2 relative z-10">Why Hire Me</h2>
+          <div class="underline-bar mb-5 relative z-10"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs relative z-10">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <p class="text-purple-300 font-semibold">High-Throughput Laravel &amp; MySQL</p>
+              <p class="text-gray-300 mt-1.5 leading-relaxed">
+                Built APIs handling 10K+ daily requests and cut response time by 35% via Eloquent ORM optimization and
+                Redis caching.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <p class="text-purple-300 font-semibold">AWS Certified &amp; Serverless</p>
+              <p class="text-gray-300 mt-1.5 leading-relaxed">
+                AWS Certified Cloud Practitioner (07-2023); reduced maintenance effort by 60% migrating legacy PHP to
+                Lambda &amp; Azure Functions.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <p class="text-purple-300 font-semibold">Mobile-to-Backend Ownership</p>
+              <p class="text-gray-300 mt-1.5 leading-relaxed">
+                Delivered React Native (Expo) and native Java MVVM apps improving task completion by 40% and client
+                engagement by 55%.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <p class="text-purple-300 font-semibold">Production Reliability</p>
+              <p class="text-gray-300 mt-1.5 leading-relaxed">
+                Experience with CI/CD (GitHub Actions), PHPUnit, Docker, SQL Server, and end-to-end delivery.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GitHub Contributions -->
+      <section id="github-activity" class="glass p-6">
+        <div class="glow glow-top-left"></div>
+        <div class="glow glow-bottom-right"></div>
+
+        <div class="flex items-center justify-between gap-2 relative z-10 mb-2">
+          <h2 class="text-lg font-semibold tracking-tight">GitHub Contributions</h2>
+          <a href="https://github.com/Kunal-Mate" target="_blank" rel="noopener noreferrer"
+            class="text-xs text-purple-400 hover:text-white transition">
+            @Kunal-Mate →
+          </a>
+        </div>
+        <div class="underline-bar mb-4 relative z-10"></div>
+
+        <div class="bg-black/30 p-4 rounded-xl relative z-10">
+          <img src="https://streak-stats.demolab.com?user=Kunal-Mate&theme=tokyonight&hide_border=true"
+            alt="GitHub contribution streak statistics for Kunal-Mate" loading="lazy" class="w-full rounded-xl">
+        </div>
+      </section>
+
+      <!-- Contact Form -->
+      <section id="contact" class="glass p-6">
+        <div class="glow glow-top-left"></div>
+        <div class="glow glow-bottom-right"></div>
+
+        <h2 class="text-lg font-semibold mb-2 tracking-tight relative z-10">Get in Touch</h2>
+        <div class="underline-bar mb-4 relative z-10"></div>
+
+        <form id="contactForm" action="https://formsubmit.co/5cfff5929f2d05a8ef3173d25df18a31" method="POST"
+          class="space-y-3 relative z-10">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_subject" value="New Portfolio Contact!">
+          <input type="hidden" name="_next" value="https://kunalmate.dev/?success=true">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label for="contactName" class="sr-only">Your Name</label>
+              <input id="contactName" type="text" name="name" required placeholder="Your Name"
+                class="w-full px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-purple-500">
+            </div>
+            <div>
+              <label for="contactEmail" class="sr-only">Your Email</label>
+              <input id="contactEmail" type="email" name="email" required placeholder="Your Email"
+                class="w-full px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-purple-500">
+            </div>
+          </div>
+
+          <div>
+            <label for="contactMessage" class="sr-only">Message</label>
+            <textarea id="contactMessage" rows="3" name="message" required placeholder="Message"
+              class="w-full px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-purple-500"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <button id="contactSubmitBtn" type="submit"
+              class="px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:opacity-60 disabled:cursor-not-allowed rounded-lg text-xs text-white font-medium btn-interactive">
+              Send Message
             </button>
-        </div>
-
-        <!-- Mobile Menu dropdown -->
-        <div id="mobileMenu"
-            class="hidden md:hidden max-w-5xl mx-auto mt-3 bg-[#141519]/95 backdrop-blur-md border border-white/10 rounded-2xl p-6 flex flex-col gap-4 text-gray-300 text-sm transition-all duration-300 origin-top scale-y-0 opacity-0">
-            <a href="#profile">Profile</a>
-            <a href="#experience">Experience</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-
-            <a href="images/Resume-Kunal.pdf" download
-                class="mt-4 text-center px-4 py-2 rounded-xl border border-purple-500 text-purple-400">
-                Download Resume
+            <a href="mailto:kunalm.mate@gmail.com?subject=Portfolio%20Inquiry"
+              class="text-xs text-gray-400 hover:text-purple-400 transition">
+              Or email kunalm.mate@gmail.com
             </a>
-        </div>
-
-    </header>
-
-
-    <!-- MAIN CONTAINER -->
-    <div class="max-w-4xl mx-auto pt-28 px-4 grid grid-cols-1 md:grid-cols-12 gap-8">
-        <!-- LEFT COLUMN -->
-        <div class="md:col-span-4 space-y-6">
-            <!-- Profile Card -->
-            <div
-                class="glass p-2 gradient-border flex justify-center items-center mx-auto md:mx-0 order-1 md:order-none">
-                <img src="images/fullimage1.jpeg" class="w-48 sm:w-60 h-auto rounded-2xl object-cover 
-                        border border-white/10 shadow-xl mx-auto">
-            </div>
-
-            <div class="glass p-6 order-3 md:order-none">
-                <div class="glow glow-sm glow-bottom-left"></div>
-
-                <h3 class="text-lg font-semibold mb-2">Contact</h3>
-                <div class="underline mb-6"></div>
-                <div class="space-y-5 text-sm text-gray-400">
-                    <div>
-                        <p class=" text-sm font-medium flex items-center gap-2">
-                            <span data-lucide="smartphone"
-                                class="w-5 h-5 text-purple-400 group-hover:text-white transition"></span>
-                            Phone
-                        </p>
-                        <a href="tel:+918857052882" class="text-sm hover:text-purple-400 transition">
-                            +91 8857052882
-                        </a>
-                    </div>
-
-                    <div>
-                        <p class=" text-sm font-medium flex items-center gap-2">
-                            <span data-lucide="mail"
-                                class="w-5 h-5 text-purple-400 group-hover:text-white transition"></span>
-                            Email
-                        </p>
-                        <a href="mailto:kunalm.mate@gmail.com" class="text-sm hover:text-purple-400 transition">
-                            kunalm.mate@gmail.com
-                        </a>
-                    </div>
-
-                    <div>
-                        <p class=" text-sm font-medium flex items-center gap-2">
-                            <span data-lucide="map-pin"
-                                class="w-5 h-5 text-purple-400 group-hover:text-white transition"></span>
-                            Address
-                        </p>
-                        <p class=" text-sm">Thane, Maharashtra, India</p>
-                    </div>
-
-                    <div>
-                        <p class=" text-sm font-medium flex items-center gap-2">
-                            <span data-lucide="github"
-                                class="w-5 h-5 text-purple-400 group-hover:text-white transition"></span>
-                            Github
-                        </p>
-                        <a href="https://github.com/Kunal-Mate" target="_blank"
-                            class="text-sm hover:text-purple-400 transition">
-                            github.com/Kunal-Mate
-                        </a>
-                    </div>
-
-                    <div>
-                        <p class=" text-sm font-medium flex items-center gap-2">
-                            <span data-lucide="linkedin"
-                                class="w-5 h-5 text-purple-400 group-hover:text-white transition"></span>
-                            Linkedin
-                        </p>
-                        <a href="https://linkedin.com/in/kunal-mate-27nov99" target="_blank"
-                            class="text-sm hover:text-purple-400 transition">
-                            linkedin.com/in/kunal-mate-27nov99
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="glass p-6 order-4 md:order-none">
-                <div class="glow glow-sm glow-top-left"></div>
-                <div class="glow glow-sm glow-bottom-right"></div>
-                <h3 class="text-lg font-semibold mb-2">Education</h3>
-                <div class="underline mb-6"></div>
-                <div class="space-y-6 text-sm">
-                    <div>
-                        <p class="text-xs ">2022 – 2025</p>
-                        <h4 class="text-white font-medium">M.Sc. IT (Cloud Computing)</h4>
-                        <p class="text-gray-400 text-xs">B.K. Birla College, Kalyan • 8.88 CGPA</p>
-                    </div>
-
-                    <div>
-                        <p class="text-xs "> 2017 – 2020</p>
-                        <h4 class="text-white font-medium">B.Sc. Information Technology</h4>
-                        <p class="text-gray-400 text-xs">K.M. Agrawal College, Kalyan</p>
-                    </div>
-
-                    <!-- <div>
-                        <p class="text-xs ">Jun 2021 – July 2024</p>
-                        <h4 class="text-white font-medium">Kindergarten</h4>
-                        <p class="text-gray-400 text-xs">Masters • Fine Arts</p>
-                    </div> -->
-                </div>
-            </div>
-
-            <div class="glass p-6 order-9 md:order-none">
-
-                <h3 class="text-lg font-semibold mb-2">Languages</h3>
-                <div class="underline mb-6"></div>
-
-                <div class="space-y-4">
-
-                    <!-- Marathi -->
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
-
-                        <div>
-                            <p class="text-white font-medium">Marathi</p>
-                            <p class="text-xs text-gray-400">Native</p>
-                        </div>
-
-                        <div class="flex gap-1">
-                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
-                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
-                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
-                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
-                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
-                        </div>
-
-                    </div>
-
-                    <!-- Hindi -->
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
-
-                        <div>
-                            <p class="text-white font-medium">Hindi</p>
-                            <p class="text-xs text-gray-400">Fluent</p>
-                        </div>
-
-                        <div class="flex gap-1">
-                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
-                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
-                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
-                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
-                            <span class="w-2 h-2 bg-gray-600 rounded-full"></span>
-                        </div>
-
-                    </div>
-
-                    <!-- English -->
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
-
-                        <div>
-                            <p class="text-white font-medium">English</p>
-                            <p class="text-xs text-gray-400">Intermediate</p>
-                        </div>
-
-                        <div class="flex gap-1">
-                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
-                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
-                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
-                            <span class="w-2 h-2 bg-gray-600 rounded-full"></span>
-                            <span class="w-2 h-2 bg-gray-600 rounded-full"></span>
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-            <div class="glass p-6 order-10 md:order-none">
-                <div class="glow glow-sm glow-top-right"></div>
-
-                <h3 class="text-lg font-semibold mb-2">Certifications</h3>
-                <div class="underline mb-6"></div>
-
-                <div class="space-y-4 text-sm text-gray-400">
-
-                    <div>
-                        <p class="text-white font-medium">AWS Cloud Practitioner</p>
-                        <p class="text-xs text-gray-400">Amazon Web Services</p>
-                    </div>
-
-                    <div>
-                        <p class="text-white font-medium">Laravel Web Development</p>
-                        <p class="text-xs text-gray-400">Udemy</p>
-                    </div>
-
-                    <div>
-                        <p class="text-white font-medium">React Frontend Development</p>
-                        <p class="text-xs text-gray-400">Coursera</p>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- RIGHT COLUMN -->
-
-        <div class=" md:col-span-8 space-y-5">
-            <div class="p-3 text-center md:text-left order-2 md:order-none" id="profile">
-                <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">
-                    Kunal Madhukar Mate
-                </h1>
-                <h3 class="text-gray-400 text-base md:text-lg font-light my-3">
-                    Laravel Backend Specialist | AWS Cloud-Ready Developer
-                    I Design Scalable CRM Systems, SaaS Platforms & High-Performance Backend Architectures
-                </h3>
-
-                <div class="underline"></div>
-
-                <h2 class="text-white text-lg font-medium my-3">Professional Profile</h2>
-                <h3 class="text-gray-300 text-sm md:text-md font-light leading-relaxed">
-                    Laravel Backend Specialist with 3 years of experience designing and deploying scalable CRM systems,
-                    SaaS platforms, and
-                    cloud-native applications.
-                    Strong expertise in PHP, MySQL optimization, REST API architecture, and AWS cloud services including
-                    EC2, S3, RDS, and
-                    Lambda.
-                    Focused on clean architecture, secure authentication systems, database performance tuning, and
-                    production-grade backend
-                    deployments.
-                </h3>
-            </div>
-
-            <!-- Experience -->
-            <div class="glass p-6 order-5 md:order-none" id="experience">
-                <div class="glow glow-top-right"></div>
-                <div class="glow glow-bottom-left"></div>
-
-                <h3 class="text-lg font-semibold mb-2 tracking-tight relative z-10">
-                    Experience
-                </h3>
-                <div class="underline mb-6"></div>
-
-                <div class="space-y-10 text-sm text-gray-400 font-light">
-
-                    <!-- Job 1 -->
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                        <!-- Left -->
-                        <div class="md:col-span-4 flex flex-col gap-2">
-
-                            <div
-                                class="flex items-center gap-2 text-xs bg-gray-700 px-2 py-1 rounded-md w-fit whitespace-nowrap shrink-0">
-                                <span data-lucide="calendar" class="w-4 h-4 text-purple-400"></span>
-                                <span class="text-white">Nov 2023 – Present</span>
-                            </div>
-
-                            <p class="text-xs ">LazyTech Infotech</p>
-
-                        </div>
-                        <!-- Right -->
-                        <div class="md:col-span-8">
-
-                            <h4 class="text-white font-medium">
-                                Full Stack Developer
-                            </h4>
-
-                            <p class="text-xs  mt-1">
-                                Full-Time • Onsite
-                            </p>
-
-                            <p class="mt-3 leading-relaxed">
-                                Architecting and developing scalable Laravel-based CRM systems and SaaS modules.
-                                Designing RESTful APIs, implementing role-based authentication, optimizing MySQL
-                                queries, and deploying cloud-ready
-                                applications on AWS infrastructure.
-                            </p>
-
-                            <p class="flex items-center gap-2 text-xs  mt-3 whitespace-nowrap">
-                                <span data-lucide="map-pin" class="w-4 h-4 text-white-400"></span>
-                                <span>Thane, Maharashtra, India</span>
-                            </p>
-
-                        </div>
-                    </div>
-
-
-                    <!-- Job 2 -->
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                        <div class="md:col-span-4 flex flex-col gap-2">
-
-                            <div
-                                class="flex items-center gap-2 text-xs bg-gray-700 px-2 py-1 rounded-md w-fit whitespace-nowrap shrink-0">
-                                <span data-lucide="calendar" class="w-4 h-4 text-purple-400"></span>
-                                <span class="text-white">Jun 2023 – Nov 2023</span>
-                            </div>
-
-                            <p class="text-xs ">Magic Bus India Foundation</p>
-
-                        </div>
-                        <div class="md:col-span-8">
-
-                            <h4 class="text-white font-medium">
-                                AWS Cloud Intern
-                            </h4>
-
-                            <p class="text-xs  mt-1">
-                                Full-Time • Onsite
-                            </p>
-
-                            <p class="mt-3 leading-relaxed">
-                                Worked with AWS services including EC2, S3, RDS, and Lambda to build and deploy
-                                cloud-native applications.
-
-                                Developed a serverless Pet Tracking & Adoption platform using AWS Amplify and
-                                implemented scalable backend workflows.
-                            </p>
-
-                            <p class="flex items-center gap-2 text-xs  mt-3 whitespace-nowrap">
-                                <span data-lucide="map-pin" class="w-4 h-4 text-white-400"></span>
-                                <span>Thane, Maharashtra, India</span>
-                            </p>
-
-                        </div>
-                    </div>
-
-
-                    <!-- Job 3 -->
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-
-                        <div class="md:col-span-4 flex flex-col gap-2">
-
-                            <div
-                                class="flex items-center gap-2 text-xs bg-gray-700 px-2 py-1 rounded-md w-fit whitespace-nowrap shrink-0">
-                                <span data-lucide="calendar" class="w-4 h-4 text-purple-400"></span>
-                                <span class="text-white">Nov 2020 – Mar 2021</span>
-                            </div>
-
-                            <p class="text-xs text-white">KlouD InnoVisionZ</p>
-
-                        </div>
-
-                        <div class="md:col-span-8">
-
-                            <h4 class="text-white font-medium">
-                                Full Stack Developer Intern
-                            </h4>
-
-                            <p class="text-xs text-white mt-1">
-                                Full-Time • Remote
-                            </p>
-
-                            <p class="mt-3 leading-relaxed text-white">
-                                Developed Laravel-based web applications, implemented CRM modules, and optimized
-                                relational database structures for
-                                improved performance and scalability.
-                            </p>
-
-                            <p class="flex items-center gap-2 text-xs text-white mt-3 whitespace-nowrap">
-                                <span data-lucide="map-pin" class="w-4 h-4 text-white-400"></span>
-                                <span>Thane, Maharashtra, India</span>
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- Skills -->
-            <div class="glass p-6 order-6 md:order-none" id="skills">
-                <div class="glow glow-top-left"></div>
-                <div class="glow glow-bottom-right"></div>
-                <h3 class="text-lg font-semibold  mb-2 tracking-tight relative z-10">Skills</h3>
-                <div class="underline mb-4"></div>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <i class="devicon-laravel-plain colored text-4xl mb-3 transition transform hover:scale-110"></i>
-                        <p class="text-sm">Laravel</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="90%" style="width: 0%;"></div>
-                        </div>
-                    </div>
-
-                    <!-- PHP -->
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <i class="devicon-php-plain colored text-4xl mb-3 transition transform hover:scale-110"></i>
-                        <p class="text-sm">PHP</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="85%" style="width: 0%;"></div>
-                        </div>
-                    </div>
-
-                    <!-- MySQL -->
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <i class="devicon-mysql-plain colored text-4xl mb-3 transition transform hover:scale-110"></i>
-                        <p class="text-sm">MySQL</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="85%" style="width: 0%;"></div>
-                        </div>
-                    </div>
-
-                    <!-- AWS -->
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <i
-                            class="devicon-amazonwebservices-plain-wordmark colored text-4xl mb-3 transition transform hover:scale-110"></i>
-                        <p class="text-sm">AWS Cloud</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="60%" style="width: 0%;"></div>
-                        </div>
-                    </div>
-
-                    <!-- JavaScript -->
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <i
-                            class="devicon-javascript-plain colored text-4xl mb-3 transition transform hover:scale-110"></i>
-                        <p class="text-sm">JavaScript</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="70%" style="width: 0%;"></div>
-                        </div>
-                    </div>
-
-
-                    <!-- React -->
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <i
-                            class="devicon-react-original colored text-4xl mb-3 transition transform hover:scale-110"></i>
-                        <p class="text-sm">React.js</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="80%" style="width: 0%;"></div>
-                        </div>
-                    </div>
-
-                    <!-- Git -->
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <i class="devicon-git-plain colored text-4xl mb-3 transition transform hover:scale-110"></i>
-                        <p class="text-sm">Git</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="80%" style="width: 0%;"></div>
-                        </div>
-                    </div>
-
-                    <!-- GitHub -->
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <i class="devicon-github-original text-4xl mb-3 transition transform hover:scale-110"></i>
-                        <p class="text-sm">GitHub</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="85%" style="width: 0%;"></div>
-                        </div>
-                    </div>
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <div class="w-12 h-12 flex items-center justify-center bg-gray-700 rounded-lg mb-3 space-x-1">
-                            <i class="devicon-html5-plain colored text-xl"></i>
-                        </div>
-                        <p class="text-sm">HTML5</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="85%" style="width: 0%;"></div>
-                        </div>
-                    </div>
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <div class="w-12 h-12 flex items-center justify-center bg-gray-700 rounded-lg mb-3">
-                            <i class="devicon-css3-plain colored text-xl"></i>
-
-                        </div>
-                        <p class="text-sm">CSS3</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="80%" style="width: 0%;"></div>
-                        </div>
-                    </div>
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <i
-                            class="devicon-bootstrap-plain colored text-4xl mb-3 transition transform hover:scale-110"></i>
-                        <p class="text-sm">Bootstrap</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="100%" style="width:0%;"></div>
-                        </div>
-                    </div>
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <i class="devicon-jquery-plain colored text-4xl mb-3 transition transform hover:scale-110"></i>
-                        <p class="text-sm">jQuery</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="70%" style="width:0%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <i class="devicon-docker-plain colored text-4xl mb-3 transition transform hover:scale-110"></i>
-                        <p class="text-sm">Docker</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="50%" style="width:0%;"></div>
-                        </div>
-                    </div>
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <i class="devicon-postman-plain colored text-4xl mb-3 transition transform hover:scale-110"></i>
-                        <p class="text-sm">Postman</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="85%" style="width:0%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="glass p-4 text-center rounded-xl flex flex-col items-center">
-                        <i class="devicon-linux-plain colored text-4xl mb-3 transition transform hover:scale-110"></i>
-                        <p class="text-sm">Linux</p>
-                        <div class="w-full bg-gray-700 h-1.5 mt-3 rounded">
-                            <div class="bg-purple-500 h-1.5 rounded transition-all duration-1000 ease-out"
-                                data-width="60%" style="width:0%;"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-
-            <div class="glass p-6 order-7 md:order-none" id="projects">
-                <div class="glow glow-top-left"></div>
-                <div class="glow glow-bottom-right"></div>
-
-                <h3 class="text-lg font-semibold mb-2 tracking-tight relative z-10">Selected Works</h3>
-                <div class="underline mb-6"></div>
-
-                <div class="work-container relative">
-                    <div class="swiper myWorkSlider">
-                        <div class="swiper-wrapper" id="projectsWrapper">
-
-                        </div>
-                        <div class="swiper-pagination"></div>
-                        <div class="swiper-button-next"></div>
-                        <div class="swiper-button-prev"></div>
-                    </div>
-
-                    <!-- Only clicking this button redirects -->
-                    <div class="cursor-btn">View Details</div>
-                </div>
-            </div>
-
-            <div class="glass p-6 order-8 md:order-none" id="github-activity">
-                <div class="glow glow-top-left"></div>
-                <div class="glow glow-bottom-right"></div>
-
-                <h3 class="text-lg font-semibold mb-2 tracking-tight relative z-10">
-                    GitHub Contributions
-                </h3>
-
-                <div class="underline mb-4"></div>
-
-                <div class="bg-black/30 p-4 rounded-xl">
-                    <img src="https://streak-stats.demolab.com?user=Kunal-Mate&theme=tokyonight&hide_border=true"
-                        class="w-full rounded-xl">
-                </div>
-
-                <p class="text-xs text-gray-400 mt-3">
-                    274 contributions in the last year
-                </p>
-            </div>
-
-
-            <!-- Contact Form -->
-            <div class="glass p-6 order-last md:order-none" id="contact">
-                <div class="glow glow-top-left"></div>
-
-                <div class="glow glow-bottom-right"></div>
-                <h3 class="text-lg font-semibold  mb-2 tracking-tight relative z-10">Get in Touch</h3>
-                <div class="underline mb-4"></div>
-
-                <form action="https://formsubmit.co/5cfff5929f2d05a8ef3173d25df18a31" method="POST" class="space-y-3">
-
-                    <!-- Disable captcha -->
-                    <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_subject" value="New Portfolio Contact!">
-
-                    <!-- Redirect after submit -->
-                    <input type="hidden" name="_next" value="https://ourfutureinfotech.com/portfolio?success=true">
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-
-                        <input type="text" name="name" required placeholder="Your Name" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-xs 
-                        focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 
-                        hover:border-white/20 transition-all">
-
-                        <input type="email" name="email" required placeholder="Your Email" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-xs 
-                        focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 
-                        hover:border-white/20 transition-all">
-
-                    </div>
-
-                    <textarea rows="3" name="message" required placeholder="Message" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-xs 
-                    focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 
-                    hover:border-white/20 transition-all"></textarea>
-
-                    <button type="submit"
-                        class="px-4 py-2 bg-purple-600 rounded-lg text-xs hover:bg-purple-700 transition">
-                        Send Message
-                    </button>
-
-                </form>
-            </div>
-            <div id="thankYouPopup"
-                class="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300 z-50">
-
-                <div class="bg-[#141519] p-6 rounded-2xl text-center w-80 border border-purple-500">
-                    <h3 class="text-white text-lg font-semibold mb-2">Message Sent 🚀</h3>
-                    <p class="text-gray-400 text-sm mb-4">
-                        Thank you for contacting me. I’ll get back to you soon.
-                    </p>
-                    <button onclick="closePopup()"
-                        class="px-4 py-2 bg-purple-600 rounded-lg text-xs hover:bg-purple-700 transition">
-                        Close
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="footer-section mt-10">
-        <img src="images/footer.svg" class="footer-bg">
-        <div class="footer-content text-center">
-            <div class="footer-profile">
-                <img src="images/profile.jpeg" class="profile-img">
-            </div>
-
-            <p class="footer-title">Feel Free to Reach Out</p>
-            <p class="footer-subtitle">Let's start a productive conversation</p>
-
-            <a href="mailto:your@email.com" class="footer-btn">
-                Send Email
-            </a>
-
-            <hr class="footer-line">
-
-            <footer class="footer-copy flex items-center justify-center gap-2 text-center">
-                <span>
-                    © 2026 Kunal Madhukar Mate | Building Scalable Backend Systems & Cloud-Ready Applications |
-                </span>
-                <img src="https://flagpedia.net/data/flags/w580/in.webp" alt="India Flag"
-                    class="w-6 h-4 object-cover rounded-sm">
-            </footer>
-
-        </div>
+          </div>
+
+          <div id="contactStatus" role="status" aria-live="polite" class="hidden text-xs rounded-lg px-3.5 py-2.5 border">
+          </div>
+        </form>
+      </section>
 
     </div>
+  </main>
 
+  <!-- Thank You Popup -->
+  <div id="thankYouPopup" role="dialog" aria-modal="true" aria-labelledby="thankYouTitle"
+    class="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 z-50 px-4">
+    <div class="bg-[#141519] p-6 rounded-2xl text-center w-80 border border-purple-500">
+      <h3 id="thankYouTitle" class="text-white text-lg font-semibold mb-2">Message Sent</h3>
+      <p class="text-gray-400 text-sm mb-4">
+        Thank you for contacting me. I will get back to you soon.
+      </p>
+      <button id="closePopupBtn" type="button"
+        class="px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg text-xs text-white btn-interactive">
+        Close
+      </button>
+    </div>
+  </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.16/dist/lenis.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- FOOTER -->
+  <div class="footer-section mt-10">
+    <img src="images/footer.svg" alt="" aria-hidden="true" class="footer-bg">
+    <div class="footer-content text-center">
+      <div class="footer-profile">
+        <img src="images/profile.jpeg" alt="Kunal Madhukar Mate" class="profile-img">
+      </div>
+      <p class="footer-title">Feel Free to Reach Out</p>
+      <p class="footer-subtitle">Let's start a productive conversation</p>
+      <a href="mailto:kunalm.mate@gmail.com" class="footer-btn">
+        Send Email
+      </a>
+      <hr class="footer-line">
+      <footer class="footer-copy flex flex-wrap items-center justify-center gap-2 text-center">
+        <span>© 2026 Kunal Madhukar Mate | Building Scalable Backend Systems &amp; Cloud-Ready Applications |</span>
+        <img src="https://flagpedia.net/data/flags/w580/in.webp" alt="India Flag"
+          class="w-6 h-4 object-cover rounded-sm" loading="lazy">
+      </footer>
+    </div>
+  </div>
 
-    <script>
-        lucide.createIcons();
-    </script>
-    <script src="main.js"></script>
+  <script src="main.js"></script>
 </body>
 
 </html>
