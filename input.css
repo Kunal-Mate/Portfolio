@@ -10,7 +10,7 @@
 
   body {
     font-family: "Inter", system-ui, -apple-system, sans-serif;
-    background: #050505;
+    background: transparent;
     color: #ffffff;
     overflow-x: hidden;
     overflow-x: clip;
@@ -325,13 +325,19 @@ body.page-leaving {
   animation: popBounce 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* GPU-composited multi-layer starfield background */
+/* GPU-composited multi-layer starfield background (sits between html #050505 and page content) */
 #starfield {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   overflow: hidden;
+}
+
+#main-content,
+#project-main {
+  position: relative;
+  z-index: 1;
 }
 
 .star-layer {
