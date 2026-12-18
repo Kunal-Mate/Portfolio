@@ -1,12 +1,113 @@
 document.addEventListener("DOMContentLoaded", () => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Smooth anchor scrolling using native compositor-accelerated smooth scroll
+  // Scroll UI, GPU-composited starfield parallax & active nav highlight
+  const scrollProgressEl = document.getElementById("scrollProgress");
+  const backToTopBtn = document.getElementById("backToTop");
+  const starLayer1 = document.querySelector(".star-layer-1");
+  const starLayer2 = document.querySelector(".star-layer-2");
+  const starLayer3 = document.querySelector(".star-layer-3");
+  const navLinks = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
+  const navSections = Array.from(
+    new Set(
+      navLinks
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean)
+    )
+  );
+
+  let cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  let currentScrollY = window.scrollY;
+  let targetScrollY = currentScrollY;
+  let momentumRafId = null;
+  let lastFrameTime = 0;
+  let lastBackToTopState = null;
+
+  function refreshScrollBounds() {
+    cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (targetScrollY > cachedMaxScroll) targetScrollY = cachedMaxScroll;
+    if (currentScrollY > cachedMaxScroll) currentScrollY = cachedMaxScroll;
+  }
+  window.addEventListener("resize", refreshScrollBounds, { passive: true });
+  window.addEventListener("load", refreshScrollBounds, { once: true });
+
+  function updateScrollUI(y = window.scrollY) {
+    if (scrollProgressEl) {
+      const progress = cachedMaxScroll > 0 ? Math.min(1, Math.max(0, y / cachedMaxScroll)) : 0;
+      scrollProgressEl.style.transform = `scaleX(${progress})`;
+    }
+    if (!prefersReducedMotion) {
+      if (starLayer1) starLayer1.style.transform = `translate3d(0, ${-((y * 0.14) % 1018)}px, 0)`;
+      if (starLayer2) starLayer2.style.transform = `translate3d(0, ${-((y * 0.08) % 786)}px, 0)`;
+      if (starLayer3) starLayer3.style.transform = `translate3d(0, ${-((y * 0.04) % 629)}px, 0)`;
+    }
+    if (backToTopBtn) {
+      const showTop = y > 360;
+      if (showTop !== lastBackToTopState) {
+        lastBackToTopState = showTop;
+        backToTopBtn.classList.toggle("opacity-0", !showTop);
+        backToTopBtn.classList.toggle("pointer-events-none", !showTop);
+        backToTopBtn.classList.toggle("translate-y-3", !showTop);
+      }
+    }
+  }
+
+  function stepMomentum(now) {
+    const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.05) : 1 / 60;
+    lastFrameTime = now;
+    const damping = 1 - Math.exp(-7.2 * dt);
+    currentScrollY += (targetScrollY - currentScrollY) * damping;
+
+    if (Math.abs(targetScrollY - currentScrollY) < 0.35) {
+      currentScrollY = targetScrollY;
+      window.scrollTo({ top: currentScrollY, behavior: "instant" });
+      updateScrollUI(currentScrollY);
+      momentumRafId = null;
+      lastFrameTime = 0;
+      return;
+    }
+
+    window.scrollTo({ top: currentScrollY, behavior: "instant" });
+    updateScrollUI(currentScrollY);
+    momentumRafId = requestAnimationFrame(stepMomentum);
+  }
+
+  function startMomentum() {
+    if (momentumRafId === null) {
+      lastFrameTime = 0;
+      momentumRafId = requestAnimationFrame(stepMomentum);
+    }
+  }
+
   function scrollToPosition(targetY) {
-    window.scrollTo({
-      top: Math.max(0, targetY),
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
+    const clamped = Math.max(0, Math.min(cachedMaxScroll, targetY));
+    if (prefersReducedMotion) {
+      currentScrollY = targetScrollY = clamped;
+      window.scrollTo({ top: clamped, behavior: "instant" });
+      updateScrollUI(clamped);
+      return;
+    }
+    targetScrollY = clamped;
+    startMomentum();
+  }
+
+  // Smooth momentum scrolling with slow-stop inertia for mouse wheel
+  if (!prefersReducedMotion) {
+    window.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.ctrlKey || e.metaKey) return;
+        const popup = document.getElementById("thankYouPopup");
+        if (popup && !popup.classList.contains("pointer-events-none")) return;
+        e.preventDefault();
+        let delta = e.deltaY;
+        if (e.deltaMode === 1) delta *= 32;
+        else if (e.deltaMode === 2) delta *= window.innerHeight;
+        targetScrollY = Math.max(0, Math.min(cachedMaxScroll, targetScrollY + delta));
+        startMomentum();
+      },
+      { passive: false }
+    );
   }
 
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -21,28 +122,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Back to top, scroll progress bar & active nav highlight (zero layout reads on scroll)
-  const scrollProgressEl = document.getElementById("scrollProgress");
-  const backToTopBtn = document.getElementById("backToTop");
-  const navLinks = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
-  const navSections = Array.from(
-    new Set(
-      navLinks
-        .map((link) => document.querySelector(link.getAttribute("href")))
-        .filter(Boolean)
-    )
-  );
-
   if (backToTopBtn) {
     backToTopBtn.addEventListener("click", () => scrollToPosition(0));
   }
-
-  let cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  function refreshScrollBounds() {
-    cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  }
-  window.addEventListener("resize", refreshScrollBounds, { passive: true });
-  window.addEventListener("load", refreshScrollBounds, { once: true });
 
   if ("IntersectionObserver" in window && navSections.length > 0) {
     const navObserver = new IntersectionObserver(
@@ -60,38 +142,53 @@ document.addEventListener("DOMContentLoaded", () => {
     navSections.forEach((sec) => navObserver.observe(sec));
   }
 
-  let lastBackToTopState = null;
-  let scrollTicking = false;
-  function updateScrollUI() {
-    const y = window.scrollY;
-    if (scrollProgressEl) {
-      const progress = cachedMaxScroll > 0 ? Math.min(1, Math.max(0, y / cachedMaxScroll)) : 0;
-      scrollProgressEl.style.transform = `scaleX(${progress})`;
+  // Cancel momentum immediately on scrollbar drag, touch, or keyboard navigation
+  function stopMomentumToCurrent() {
+    if (momentumRafId !== null) {
+      cancelAnimationFrame(momentumRafId);
+      momentumRafId = null;
+      lastFrameTime = 0;
     }
-    if (backToTopBtn) {
-      const showTop = y > 360;
-      if (showTop !== lastBackToTopState) {
-        lastBackToTopState = showTop;
-        backToTopBtn.classList.toggle("opacity-0", !showTop);
-        backToTopBtn.classList.toggle("pointer-events-none", !showTop);
-        backToTopBtn.classList.toggle("translate-y-3", !showTop);
-      }
-    }
+    currentScrollY = targetScrollY = window.scrollY;
   }
 
+  window.addEventListener("touchstart", stopMomentumToCurrent, { passive: true });
+  window.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.clientX >= document.documentElement.clientWidth) {
+        stopMomentumToCurrent();
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) {
+        if (document.activeElement && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+        stopMomentumToCurrent();
+      }
+    },
+    { passive: true }
+  );
+
+  let scrollTicking = false;
   window.addEventListener(
     "scroll",
     () => {
+      if (momentumRafId !== null) return;
       if (scrollTicking) return;
       scrollTicking = true;
       requestAnimationFrame(() => {
-        updateScrollUI();
+        currentScrollY = targetScrollY = window.scrollY;
+        updateScrollUI(currentScrollY);
         scrollTicking = false;
       });
     },
     { passive: true }
   );
-  updateScrollUI();
+  updateScrollUI(currentScrollY);
 
   // Lightweight one-shot scroll reveal (zero compositor churn after reveal)
   let revealObserver = null;

@@ -14,6 +14,11 @@
 </head>
 
 <body class="text-white antialiased">
+  <div id="starfield" aria-hidden="true">
+    <div class="star-layer star-layer-1"></div>
+    <div class="star-layer star-layer-2"></div>
+    <div class="star-layer star-layer-3"></div>
+  </div>
   <div id="scrollProgress" aria-hidden="true"></div>
   <a href="#project-main"
     class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-purple-600 focus:text-white focus:text-sm">
@@ -376,28 +381,107 @@
 
           if (!prefersReducedMotion && "IntersectionObserver" in window) {
             const scrollProgress = document.getElementById("scrollProgress");
+            const star1 = document.querySelector(".star-layer-1");
+            const star2 = document.querySelector(".star-layer-2");
+            const star3 = document.querySelector(".star-layer-3");
             let maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
             const refreshMaxScroll = () => {
               maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
             };
             window.addEventListener("resize", refreshMaxScroll, { passive: true });
 
+            const updateVisuals = (y) => {
+              if (scrollProgress) {
+                const progress = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+                scrollProgress.style.transform = `scaleX(${progress})`;
+              }
+              if (star1) star1.style.transform = `translate3d(0, ${-((y * 0.14) % 1018)}px, 0)`;
+              if (star2) star2.style.transform = `translate3d(0, ${-((y * 0.08) % 786)}px, 0)`;
+              if (star3) star3.style.transform = `translate3d(0, ${-((y * 0.04) % 629)}px, 0)`;
+            };
+
+            let currentY = window.scrollY;
+            let targetY = currentY;
+            let rafId = null;
+            let lastTime = 0;
+
+            const stepMomentum = (now) => {
+              const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+              lastTime = now;
+              const ease = 1 - Math.exp(-7.5 * dt);
+              currentY += (targetY - currentY) * ease;
+              if (Math.abs(targetY - currentY) < 0.35) {
+                currentY = targetY;
+                window.scrollTo({ top: currentY, behavior: "instant" });
+                updateVisuals(currentY);
+                rafId = null;
+                lastTime = 0;
+                return;
+              }
+              window.scrollTo({ top: currentY, behavior: "instant" });
+              updateVisuals(currentY);
+              rafId = requestAnimationFrame(stepMomentum);
+            };
+
+            window.addEventListener(
+              "wheel",
+              (e) => {
+                if (e.ctrlKey || e.metaKey) return;
+                e.preventDefault();
+                let delta = e.deltaY;
+                if (e.deltaMode === 1) delta *= 32;
+                else if (e.deltaMode === 2) delta *= window.innerHeight;
+                targetY = Math.max(0, Math.min(maxScroll, targetY + delta));
+                if (rafId === null) {
+                  lastTime = 0;
+                  rafId = requestAnimationFrame(stepMomentum);
+                }
+              },
+              { passive: false }
+            );
+
+            const stopMomentumToCurrent = () => {
+              if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+                lastTime = 0;
+              }
+              currentY = targetY = window.scrollY;
+            };
+            window.addEventListener("touchstart", stopMomentumToCurrent, { passive: true });
+            window.addEventListener(
+              "pointerdown",
+              (e) => {
+                if (e.clientX >= document.documentElement.clientWidth) stopMomentumToCurrent();
+              },
+              { passive: true }
+            );
+            window.addEventListener(
+              "keydown",
+              (e) => {
+                if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) {
+                  stopMomentumToCurrent();
+                }
+              },
+              { passive: true }
+            );
+
             let ticking = false;
             window.addEventListener(
               "scroll",
               () => {
+                if (rafId !== null) return;
                 if (ticking) return;
                 ticking = true;
                 requestAnimationFrame(() => {
-                  if (scrollProgress) {
-                    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-                    scrollProgress.style.transform = `scaleX(${progress})`;
-                  }
+                  currentY = targetY = window.scrollY;
+                  updateVisuals(currentY);
                   ticking = false;
                 });
               },
               { passive: true }
             );
+            updateVisuals(currentY);
 
             document.documentElement.classList.add("reveal-ready");
             const revealTargets = Array.from(document.querySelectorAll(".glass, .interactive-card, .footer-section"));

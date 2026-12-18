@@ -4,7 +4,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: #050505;
     color: #ffffff;
   }
@@ -37,8 +36,8 @@
       rgba(255, 255, 255, 0.05),
       rgba(255, 255, 255, 0.02)
     );
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.05),
@@ -54,8 +53,8 @@
       rgba(255, 255, 255, 0.05),
       rgba(255, 255, 255, 0.02)
     );
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.05),
@@ -324,6 +323,47 @@ body.page-leaving {
 
 .lightbox-bounce {
   animation: popBounce 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* GPU-composited multi-layer starfield background */
+#starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+.star-layer-1 {
+  height: calc(100vh + 1018px);
+  background-image: url("images/starts1.svg");
+  background-size: 1424px 1018px;
+  opacity: 0.95;
+}
+
+.star-layer-2 {
+  height: calc(100vh + 786px);
+  background-image: url("images/starts2.svg");
+  background-size: 1100px 786px;
+  background-position: 260px 190px;
+  opacity: 0.78;
+}
+
+.star-layer-3 {
+  height: calc(100vh + 629px);
+  background-image: url("images/starts3.svg");
+  background-size: 880px 629px;
+  background-position: 540px 410px;
+  opacity: 0.58;
 }
 
 /* Smooth anchor offset, scroll progress & scroll fade-in for sections and cards */

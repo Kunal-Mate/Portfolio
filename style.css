@@ -1,25 +1,10 @@
-/* Original dark #050505 background with GPU-cached star layers & footer layout */
+/* Original dark #050505 background & footer layout */
 
 body {
   font-family: "Inter", sans-serif;
   background: #050505;
   overflow-x: hidden;
   overflow-x: clip;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image:
-    url("images/starts1.svg"),
-    url("images/starts2.svg"),
-    url("images/starts3.svg");
-  background-repeat: repeat;
-  background-size: 700px, 1000px, 1400px;
-  opacity: 0.72;
-  z-index: -1;
-  pointer-events: none;
 }
 
 .footer-section {
